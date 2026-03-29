@@ -1,0 +1,1278 @@
+/* ==========================================================================
+   PZ API Documentation — Dark Theme Override for Sphinx RTD Theme
+   Project Modzboid | B42.15.2
+   ==========================================================================
+   Design tokens:
+     --pz-bg:         #0f1117   (very dark blue-gray)
+     --pz-surface:    #1a1d27   (card/panel surface)
+     --pz-sidebar:    #141720   (sidebar background)
+     --pz-border:     #2a2d3a   (borders/dividers)
+     --pz-text:       #e4e4e7   (primary text)
+     --pz-text-dim:   #a1a1aa   (secondary text)
+     --pz-accent:     #8b5cf6   (purple accent)
+     --pz-link:       #a78bfa   (links)
+     --pz-code-bg:    #1e2130   (code block background)
+     --pz-success:    #22c55e
+     --pz-warning:    #f59e0b
+     --pz-error:      #ef4444
+   ========================================================================== */
+
+:root {
+  --pz-bg: #0f1117;
+  --pz-surface: #1a1d27;
+  --pz-sidebar: #141720;
+  --pz-border: #2a2d3a;
+  --pz-text: #e4e4e7;
+  --pz-text-dim: #a1a1aa;
+  --pz-accent: #8b5cf6;
+  --pz-link: #a78bfa;
+  --pz-code-bg: #1e2130;
+  --pz-success: #22c55e;
+  --pz-warning: #f59e0b;
+  --pz-error: #ef4444;
+}
+
+/* --------------------------------------------------------------------------
+   Global body & background
+   -------------------------------------------------------------------------- */
+body {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar / navigation panel
+   -------------------------------------------------------------------------- */
+.wy-side-nav-search {
+  background: var(--pz-sidebar) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+}
+
+.wy-side-nav-search input[type="text"] {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 4px;
+}
+
+.wy-side-nav-search input[type="text"]::placeholder {
+  color: var(--pz-text-dim) !important;
+}
+
+.wy-side-nav-search a,
+.wy-side-nav-search .wy-dropdown > a {
+  color: var(--pz-text) !important;
+}
+
+.wy-side-nav-search > a img.logo {
+  filter: brightness(0.9);
+}
+
+.wy-nav-side {
+  background: var(--pz-sidebar) !important;
+  border-right: 1px solid var(--pz-border);
+}
+
+.wy-menu-vertical {
+  background: var(--pz-sidebar) !important;
+}
+
+.wy-menu-vertical li.toctree-l1 > a,
+.wy-menu-vertical li.toctree-l2 > a,
+.wy-menu-vertical li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l4 > a {
+  color: var(--pz-text-dim) !important;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+.wy-menu-vertical li.toctree-l1 > a:hover,
+.wy-menu-vertical li.toctree-l2 > a:hover,
+.wy-menu-vertical li.toctree-l3 > a:hover,
+.wy-menu-vertical li.toctree-l4 > a:hover {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: var(--pz-text) !important;
+}
+
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current > a:hover,
+.wy-menu-vertical li.current > a:focus,
+.wy-menu-vertical li.current > a:active {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-text) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+  font-weight: 600;
+}
+
+.wy-menu-vertical li.current ul {
+  background: var(--pz-sidebar) !important;
+}
+
+.wy-menu-vertical li.current li > a,
+.wy-menu-vertical li.current li > a:hover {
+  color: var(--pz-text-dim) !important;
+  background: transparent !important;
+}
+
+.wy-menu-vertical li.current li.current > a,
+.wy-menu-vertical li.current li.current > a:hover,
+.wy-menu-vertical li.current li.current > a:focus {
+  color: var(--pz-text) !important;
+  background: rgba(139, 92, 246, 0.1) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+}
+
+/* Force override RTD's white selected state */
+.wy-menu-vertical li a,
+.wy-menu-vertical li a:hover,
+.wy-menu-vertical li a:active,
+.wy-menu-vertical li a:focus {
+  background: transparent !important;
+  color: var(--pz-text-dim) !important;
+}
+
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current > a:hover {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-text) !important;
+}
+
+.wy-menu-vertical li span.toctree-expand {
+  color: var(--pz-text-dim) !important;
+}
+
+.wy-menu-vertical a:hover span.toctree-expand {
+  color: var(--pz-text) !important;
+}
+
+/* Sidebar caption headings */
+.wy-menu-vertical p.caption {
+  color: var(--pz-accent) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  margin-top: 1em;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar white-on-white fix
+   RTD theme.css sets these EXACT rules we must override:
+     .wy-menu-vertical li.current{background:#e3e3e3}
+     .wy-menu-vertical li.current>a,.wy-menu-vertical li.on a{background:#fcfcfc}
+     .wy-menu-vertical li.current a:hover{background:#d6d6d6}
+     .wy-menu-vertical li.toctree-l2.current>a{background:#c9c9c9}
+     .wy-menu-vertical li.toctree-l3.current>a{background:#bdbdbd}
+   -------------------------------------------------------------------------- */
+
+/* Override EXACT theme selectors with higher specificity */
+.wy-nav-side .wy-menu-vertical li.current {
+  background: var(--pz-sidebar) !important;
+}
+.wy-nav-side .wy-menu-vertical li.current > a,
+.wy-nav-side .wy-menu-vertical li.on a {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-text) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+  font-weight: 600 !important;
+}
+.wy-nav-side .wy-menu-vertical li.current a:hover,
+.wy-nav-side .wy-menu-vertical li.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.on a:hover {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: var(--pz-text) !important;
+}
+.wy-nav-side .wy-menu-vertical li.toctree-l2.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: var(--pz-text) !important;
+}
+.wy-nav-side .wy-menu-vertical li.toctree-l3.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+  background: rgba(139, 92, 246, 0.08) !important;
+  color: var(--pz-text) !important;
+}
+
+/* Re-apply sidebar search styling on top of nuclear reset */
+.wy-side-nav-search {
+  background: var(--pz-sidebar) !important;
+}
+.wy-side-nav-search input[type="text"] {
+  background: var(--pz-bg) !important;
+}
+
+/* Base link styling — all levels, all states */
+.wy-menu-vertical li a,
+.wy-menu-vertical li a:link,
+.wy-menu-vertical li a:visited,
+.wy-menu-vertical li a:hover,
+.wy-menu-vertical li a:focus,
+.wy-menu-vertical li a:active {
+  background: transparent !important;
+  color: var(--pz-text-dim) !important;
+}
+
+/* Hover state — subtle purple highlight */
+.wy-menu-vertical li a:hover,
+.wy-menu-vertical li a:focus {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: var(--pz-text) !important;
+}
+
+/* Current (selected) top-level item */
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current > a:link,
+.wy-menu-vertical li.current > a:visited,
+.wy-menu-vertical li.current > a:hover,
+.wy-menu-vertical li.current > a:focus,
+.wy-menu-vertical li.current > a:active {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-text) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+  font-weight: 600;
+}
+
+/* Children of current item */
+.wy-menu-vertical li.current li > a,
+.wy-menu-vertical li.current li > a:link,
+.wy-menu-vertical li.current li > a:visited,
+.wy-menu-vertical li.current li > a:hover,
+.wy-menu-vertical li.current li > a:focus,
+.wy-menu-vertical li.current li > a:active {
+  color: var(--pz-text-dim) !important;
+  background: transparent !important;
+  border-left: none !important;
+  font-weight: normal;
+}
+
+.wy-menu-vertical li.current li > a:hover,
+.wy-menu-vertical li.current li > a:focus {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: var(--pz-text) !important;
+}
+
+/* Nested current item (e.g., selected subpage) */
+.wy-menu-vertical li.current li.current > a,
+.wy-menu-vertical li.current li.current > a:link,
+.wy-menu-vertical li.current li.current > a:visited,
+.wy-menu-vertical li.current li.current > a:hover,
+.wy-menu-vertical li.current li.current > a:focus,
+.wy-menu-vertical li.current li.current > a:active {
+  color: var(--pz-text) !important;
+  background: rgba(139, 92, 246, 0.1) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+  font-weight: 600;
+}
+
+/* RTD also uses .on class for expanded items */
+.wy-menu-vertical li.on > a,
+.wy-menu-vertical li.on > a:link,
+.wy-menu-vertical li.on > a:visited,
+.wy-menu-vertical li.on > a:hover,
+.wy-menu-vertical li.on > a:focus,
+.wy-menu-vertical li.on > a:active {
+  background: rgba(139, 92, 246, 0.12) !important;
+  color: var(--pz-text) !important;
+}
+
+/* Toctree expand/collapse icons */
+.wy-menu-vertical li.current > a span.toctree-expand,
+.wy-menu-vertical li.on > a span.toctree-expand,
+.wy-menu-vertical li a span.toctree-expand {
+  color: var(--pz-text-dim) !important;
+  background: transparent !important;
+}
+
+.wy-menu-vertical li a:hover span.toctree-expand,
+.wy-menu-vertical li.current > a:hover span.toctree-expand {
+  color: var(--pz-text) !important;
+}
+
+/* Current item's child list container */
+.wy-menu-vertical li.current > ul,
+.wy-menu-vertical li.on > ul {
+  background: var(--pz-sidebar) !important;
+}
+
+/* Deeply nested levels (l1 through l4) — belt and suspenders */
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l4.current > a {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-text) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+}
+
+.wy-menu-vertical li.toctree-l1.current li.toctree-l2 > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+  background: transparent !important;
+  color: var(--pz-text-dim) !important;
+}
+
+/* Force the ul backgrounds inside current items */
+.wy-menu-vertical li.toctree-l1.current > ul,
+.wy-menu-vertical li.toctree-l2.current > ul,
+.wy-menu-vertical li.toctree-l3.current > ul {
+  background: var(--pz-sidebar) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Main content area
+   -------------------------------------------------------------------------- */
+.wy-nav-content-wrap {
+  background: var(--pz-bg) !important;
+}
+
+.wy-nav-content {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  max-width: 960px;
+}
+
+.rst-content {
+  color: var(--pz-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.rst-content h1,
+.rst-content h2,
+.rst-content h3,
+.rst-content h4,
+.rst-content h5,
+.rst-content h6 {
+  color: var(--pz-text) !important;
+  font-weight: 700;
+}
+
+.rst-content h1 {
+  border-bottom: 2px solid var(--pz-accent) !important;
+  padding-bottom: 0.4em;
+}
+
+.rst-content h2 {
+  border-bottom: 1px solid var(--pz-border) !important;
+  padding-bottom: 0.3em;
+}
+
+p, li, dd, dt {
+  color: var(--pz-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+a {
+  color: var(--pz-link) !important;
+}
+
+a:hover {
+  color: var(--pz-accent) !important;
+  text-decoration: underline !important;
+}
+
+a:visited {
+  color: var(--pz-link) !important;
+}
+
+.rst-content a.reference.external::after {
+  color: var(--pz-text-dim) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumbs
+   -------------------------------------------------------------------------- */
+.wy-breadcrumbs {
+  background: var(--pz-surface) !important;
+  padding: 8px 12px !important;
+  border-radius: 6px;
+  margin-bottom: 1.5em;
+}
+
+.wy-breadcrumbs li {
+  color: var(--pz-text-dim) !important;
+}
+
+.wy-breadcrumbs li a {
+  color: var(--pz-link) !important;
+}
+
+.wy-breadcrumbs li.wy-breadcrumbs-aside a {
+  color: var(--pz-text-dim) !important;
+  font-size: 0.85em;
+}
+
+.wy-breadcrumbs-aside {
+  color: var(--pz-text-dim) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Code blocks & inline code
+   -------------------------------------------------------------------------- */
+code,
+.rst-content code,
+.rst-content tt {
+  background: var(--pz-code-bg) !important;
+  color: #c4b5fd !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+pre,
+.rst-content pre,
+.rst-content div[class^="highlight"] pre {
+  background: var(--pz-code-bg) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 6px;
+  padding: 1em !important;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.88em;
+  line-height: 1.6;
+}
+
+.rst-content div[class^="highlight"],
+.highlight {
+  background: var(--pz-code-bg) !important;
+  border-radius: 6px;
+}
+
+/* Syntax highlighting tokens */
+.highlight .k,
+.highlight .kn,
+.highlight .kd,
+.highlight .kp { color: #c084fc !important; }  /* keywords — lighter purple */
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb { color: #86efac !important; }  /* strings — green */
+.highlight .n,
+.highlight .nn { color: var(--pz-text) !important; }  /* names */
+.highlight .nf,
+.highlight .nc { color: #93c5fd !important; }  /* functions/classes — blue */
+.highlight .c,
+.highlight .c1,
+.highlight .cm { color: #6b7280 !important; font-style: italic; }  /* comments */
+.highlight .mi,
+.highlight .mf { color: #fbbf24 !important; }  /* numbers — amber */
+.highlight .o,
+.highlight .p { color: var(--pz-text-dim) !important; }  /* operators/punctuation */
+.highlight .bp { color: #f472b6 !important; }  /* builtins — pink */
+.highlight .nb { color: #67e8f9 !important; }  /* builtin names — cyan */
+.highlight .ow { color: #c084fc !important; }  /* operator word */
+
+/* Copy button (sphinx-copybutton) */
+button.copybtn {
+  background: var(--pz-surface) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-dim) !important;
+  border-radius: 4px !important;
+}
+
+button.copybtn:hover {
+  background: var(--pz-accent) !important;
+  color: #fff !important;
+  border-color: var(--pz-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+table,
+.rst-content table.docutils,
+.rst-content table.field-list {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid var(--pz-border) !important;
+}
+
+.rst-content table.docutils thead,
+.rst-content table.field-list thead {
+  background: var(--pz-surface) !important;
+}
+
+.rst-content table.docutils th,
+.rst-content table.field-list th {
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  padding: 8px 12px !important;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rst-content table.docutils td,
+.rst-content table.field-list td {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  padding: 8px 12px !important;
+}
+
+/* Alternating row stripes */
+.rst-content table.docutils tbody tr:nth-child(even) td {
+  background: var(--pz-surface) !important;
+}
+
+.rst-content table.docutils tbody tr:hover td {
+  background: rgba(139, 92, 246, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Admonitions (note, warning, danger, tip, etc.)
+   -------------------------------------------------------------------------- */
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .warning,
+.rst-content .danger,
+.rst-content .tip,
+.rst-content .important,
+.rst-content .caution,
+.rst-content .seealso,
+.rst-content .hint {
+  background: var(--pz-surface) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 6px;
+  padding: 12px 16px !important;
+}
+
+.rst-content .admonition .admonition-title,
+.rst-content .note .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .hint .admonition-title {
+  background: rgba(139, 92, 246, 0.15) !important;
+  color: var(--pz-accent) !important;
+  font-weight: 600;
+}
+
+.rst-content .tip .admonition-title {
+  background: rgba(34, 197, 94, 0.15) !important;
+  color: var(--pz-success) !important;
+}
+
+.rst-content .warning .admonition-title,
+.rst-content .caution .admonition-title,
+.rst-content .important .admonition-title {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: var(--pz-warning) !important;
+}
+
+.rst-content .danger .admonition-title {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: var(--pz-error) !important;
+}
+
+.rst-content .admonition p,
+.rst-content .admonition li {
+  color: var(--pz-text) !important;
+}
+
+.rst-content .deprecated {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-left: 3px solid var(--pz-error) !important;
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.rst-content .versionadded {
+  background: rgba(34, 197, 94, 0.08) !important;
+  border-left: 3px solid var(--pz-success) !important;
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.rst-content .versionchanged {
+  background: rgba(245, 158, 11, 0.08) !important;
+  border-left: 3px solid var(--pz-warning) !important;
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Search results
+   -------------------------------------------------------------------------- */
+.wy-body-for-nav .search-input {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+}
+
+#search-results .search li {
+  border-bottom: 1px solid var(--pz-border) !important;
+  padding: 12px 0;
+}
+
+#search-results .search li a {
+  color: var(--pz-link) !important;
+  font-weight: 600;
+}
+
+#search-results .context {
+  color: var(--pz-text-dim) !important;
+}
+
+.highlighted {
+  background: rgba(139, 92, 246, 0.3) !important;
+  color: var(--pz-text) !important;
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Prev/Next navigation buttons
+   -------------------------------------------------------------------------- */
+.rst-footer-buttons .btn {
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease;
+}
+
+.rst-footer-buttons .btn:hover {
+  background: rgba(139, 92, 246, 0.15) !important;
+  border-color: var(--pz-accent) !important;
+  color: var(--pz-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+footer,
+.rst-content .footer,
+footer .rst-footer-buttons {
+  background: var(--pz-bg) !important;
+  color: var(--pz-text-dim) !important;
+  border-top: 1px solid var(--pz-border) !important;
+}
+
+footer a {
+  color: var(--pz-link) !important;
+}
+
+footer span.commit,
+footer p {
+  color: var(--pz-text-dim) !important;
+}
+
+/* RTD "built with" footer */
+.wy-nav-content-wrap .wy-nav-content footer {
+  background: var(--pz-bg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Top navigation bar / mobile toggle
+   -------------------------------------------------------------------------- */
+.wy-nav-top {
+  background: var(--pz-sidebar) !important;
+  color: var(--pz-text) !important;
+  border-bottom: 1px solid var(--pz-border);
+}
+
+.wy-nav-top a {
+  color: var(--pz-text) !important;
+}
+
+.wy-nav-top i {
+  color: var(--pz-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar styling
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pz-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pz-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d4a;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pz-border) var(--pz-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Definition lists (used heavily in API docs)
+   -------------------------------------------------------------------------- */
+.rst-content dl dt {
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+  border-top: 2px solid var(--pz-accent) !important;
+  padding: 6px 10px !important;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.95em;
+}
+
+.rst-content dl dd {
+  color: var(--pz-text) !important;
+}
+
+.rst-content dl:not(.docutils) dt {
+  background: var(--pz-surface) !important;
+  border-top: 2px solid var(--pz-accent) !important;
+  color: var(--pz-text) !important;
+}
+
+.rst-content dl:not(.docutils) dl dt {
+  border-top: 1px solid var(--pz-border) !important;
+  background: rgba(30, 33, 48, 0.6) !important;
+}
+
+/* Parameter / field lists */
+.rst-content .field-list dt {
+  color: var(--pz-accent) !important;
+  font-weight: 600;
+}
+
+.rst-content .field-list dd {
+  color: var(--pz-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Badges — "new in B42", "deprecated", type annotations
+   -------------------------------------------------------------------------- */
+.rst-content .sig-param {
+  color: #93c5fd !important;
+}
+
+.rst-content .sig-name {
+  color: var(--pz-text) !important;
+  font-weight: 700;
+}
+
+.rst-content .sig-paren {
+  color: var(--pz-text-dim) !important;
+}
+
+.rst-content .sig-return .sig-return-icon {
+  color: var(--pz-text-dim) !important;
+}
+
+.rst-content .sig-return-typehint {
+  color: #67e8f9 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Table of contents in content area
+   -------------------------------------------------------------------------- */
+.rst-content .contents.topic {
+  background: var(--pz-surface) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 6px;
+}
+
+.rst-content .contents.topic .topic-title {
+  color: var(--pz-text) !important;
+  font-weight: 700;
+}
+
+.rst-content .contents.topic a {
+  color: var(--pz-link) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Genindex / module index
+   -------------------------------------------------------------------------- */
+.genindex-jumpbox a,
+.modindex-jumpbox a {
+  color: var(--pz-link) !important;
+}
+
+table.indextable {
+  background: var(--pz-bg) !important;
+}
+
+table.indextable tr td {
+  border-bottom: 1px solid var(--pz-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Guilabel, menuselection, and other inline roles
+   -------------------------------------------------------------------------- */
+.rst-content .guilabel {
+  background: var(--pz-surface) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text) !important;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Versions dropdown (if using sphinx-rtd-theme flyout)
+   -------------------------------------------------------------------------- */
+.rst-versions {
+  background: var(--pz-sidebar) !important;
+  border-top: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-dim) !important;
+}
+
+.rst-versions a {
+  color: var(--pz-text-dim) !important;
+}
+
+.rst-versions .rst-current-version {
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+}
+
+.rst-versions .rst-other-versions dd a {
+  color: var(--pz-link) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Blockquotes & horizontal rules
+   -------------------------------------------------------------------------- */
+blockquote {
+  border-left: 3px solid var(--pz-accent) !important;
+  background: var(--pz-surface) !important;
+  padding: 8px 16px !important;
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote p {
+  color: var(--pz-text-dim) !important;
+}
+
+hr {
+  border: none !important;
+  border-top: 1px solid var(--pz-border) !important;
+  margin: 2em 0;
+}
+
+/* --------------------------------------------------------------------------
+   Figures & images
+   -------------------------------------------------------------------------- */
+.rst-content img {
+  border-radius: 6px;
+  border: 1px solid var(--pz-border);
+}
+
+.rst-content .figure .caption,
+.rst-content figcaption {
+  color: var(--pz-text-dim) !important;
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Emphasis & strong
+   -------------------------------------------------------------------------- */
+strong, b {
+  color: var(--pz-text) !important;
+}
+
+em, i {
+  color: var(--pz-text-dim) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Keyboard shortcuts & literal blocks
+   -------------------------------------------------------------------------- */
+kbd {
+  background: var(--pz-surface) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-bottom: 2px solid #3a3d4a !important;
+  border-radius: 3px;
+  color: var(--pz-text) !important;
+  padding: 2px 6px;
+  font-size: 0.85em;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile responsive adjustments
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .wy-nav-content {
+    padding: 1em !important;
+  }
+
+  .wy-nav-side {
+    width: 260px !important;
+  }
+
+  .rst-content pre {
+    font-size: 0.82em;
+    padding: 0.75em !important;
+  }
+
+  .rst-content table.docutils {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .wy-breadcrumbs {
+    font-size: 0.85em;
+    padding: 6px 10px !important;
+  }
+
+  .rst-footer-buttons .btn {
+    font-size: 0.9em;
+    padding: 8px 12px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .wy-nav-content {
+    padding: 0.75em !important;
+  }
+
+  .rst-content h1 {
+    font-size: 1.6em !important;
+  }
+
+  .rst-content h2 {
+    font-size: 1.3em !important;
+  }
+
+  .rst-content pre {
+    font-size: 0.78em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print styles — keep it readable on paper
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .wy-nav-side,
+  .wy-nav-top,
+  .rst-versions,
+  .rst-footer-buttons {
+    display: none !important;
+  }
+
+  .wy-nav-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  code, pre {
+    border: 1px solid #ccc !important;
+    background: #f5f5f5 !important;
+    color: #333 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Selection highlight
+   -------------------------------------------------------------------------- */
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: var(--pz-text);
+}
+
+::-moz-selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: var(--pz-text);
+}
+
+/* --------------------------------------------------------------------------
+   Focus styles for accessibility
+   -------------------------------------------------------------------------- */
+a:focus,
+button:focus,
+input:focus {
+  outline: 2px solid var(--pz-accent) !important;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Transition smoothing for interactive elements
+   -------------------------------------------------------------------------- */
+a,
+.btn,
+button,
+.wy-menu-vertical li a {
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+/* ==========================================================================
+   Godot-style Class Reference Layout
+   Used by rst-class directives: classref-introduction-group,
+   classref-reftable-group, classref-descriptions-group,
+   classref-property, classref-method, classref-item-separator
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Introduction group (Description section)
+   -------------------------------------------------------------------------- */
+.classref-introduction-group {
+  margin-bottom: 2em;
+}
+
+.classref-introduction-group h2,
+.classref-introduction-group .rst-content h2 {
+  border-bottom: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reference table group (Properties / Methods summary tables)
+   -------------------------------------------------------------------------- */
+.classref-reftable-group {
+  margin-bottom: 1.5em;
+}
+
+.classref-reftable-group table.docutils {
+  border: none !important;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.classref-reftable-group table.docutils thead th {
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--pz-accent) !important;
+  padding: 6px 10px !important;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.88em;
+  text-align: left;
+}
+
+.classref-reftable-group table.docutils tbody td {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(42, 45, 58, 0.5) !important;
+  padding: 4px 10px !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.88em;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+/* First column: Type / Return type — cyan, no wrap */
+.classref-reftable-group table.docutils tbody td:first-child {
+  color: #67e8f9 !important;
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Links inside reftable cells */
+.classref-reftable-group table.docutils tbody td a {
+  color: var(--pz-link) !important;
+}
+
+/* Row hover */
+.classref-reftable-group table.docutils tbody tr:hover td {
+  background: rgba(139, 92, 246, 0.06) !important;
+}
+
+/* Remove alternating stripe override for reftables */
+.classref-reftable-group table.docutils tbody tr:nth-child(even) td {
+  background: transparent !important;
+}
+
+.classref-reftable-group table.docutils tbody tr:nth-child(even):hover td {
+  background: rgba(139, 92, 246, 0.06) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Descriptions group (detailed Property / Method Descriptions)
+   -------------------------------------------------------------------------- */
+.classref-descriptions-group {
+  margin-top: 2em;
+}
+
+/* --------------------------------------------------------------------------
+   Property description header
+   -------------------------------------------------------------------------- */
+.classref-property {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 1.05em;
+  background: var(--pz-surface);
+  border-left: 3px solid var(--pz-accent);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+
+.classref-property strong {
+  color: #f4f4f5 !important;
+  font-weight: 700;
+}
+
+.classref-property a,
+.classref-property a.reference {
+  color: #67e8f9 !important;
+}
+
+.classref-property em {
+  color: var(--pz-text-dim) !important;
+  font-style: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Method description header
+   -------------------------------------------------------------------------- */
+.classref-method {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 1.05em;
+  background: var(--pz-surface);
+  border-left: 3px solid #3b82f6;
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.5;
+}
+
+.classref-method strong {
+  color: #f4f4f5 !important;
+  font-weight: 700;
+}
+
+.classref-method a,
+.classref-method a.reference {
+  color: #67e8f9 !important;
+}
+
+/* Parameters (non-link, non-bold text) — slightly dimmer */
+.classref-method em {
+  color: var(--pz-text-dim) !important;
+  font-style: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Item separator between description entries
+   -------------------------------------------------------------------------- */
+.classref-item-separator hr {
+  border: none !important;
+  border-top: 1px solid rgba(42, 45, 58, 0.3) !important;
+  margin: 1.5em 0 !important;
+  padding: 0;
+  height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Signature formatting refinements (shared by property & method headers)
+   -------------------------------------------------------------------------- */
+
+/* Inline code inside signatures should not have heavy borders */
+.classref-property code,
+.classref-property tt,
+.classref-method code,
+.classref-method tt {
+  background: transparent !important;
+  border: none !important;
+  color: #67e8f9 !important;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Default value literals */
+.classref-property .pre,
+.classref-method .pre {
+  color: #86efac !important;
+}
+
+/* --------------------------------------------------------------------------
+   Quick-jump alphabetical bar (A | B | C | ... on index pages)
+   -------------------------------------------------------------------------- */
+.quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin: 1.5em 0;
+  padding: 12px;
+  background: var(--pz-surface);
+  border-radius: 8px;
+  border: 1px solid var(--pz-border);
+}
+
+.quick-jump a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--pz-code-bg);
+  border: 1px solid var(--pz-border);
+  color: var(--pz-link) !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.82em;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.quick-jump a:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: var(--pz-accent);
+  color: var(--pz-accent) !important;
+  transform: translateY(-1px);
+}
+
+.quick-jump a:active {
+  transform: translateY(0);
+}
+
+/* Separator pipes between letters */
+.quick-jump .sep {
+  color: var(--pz-border);
+  font-size: 0.75em;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments for classref elements
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .classref-property,
+  .classref-method {
+    font-size: 0.95em;
+    padding: 6px 10px;
+  }
+
+  .classref-reftable-group table.docutils tbody td {
+    padding: 3px 8px !important;
+    font-size: 0.82em;
+  }
+
+  .quick-jump {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .quick-jump a {
+    min-width: 24px;
+    height: 24px;
+    font-size: 0.75em;
+    padding: 1px 5px;
+  }
+}

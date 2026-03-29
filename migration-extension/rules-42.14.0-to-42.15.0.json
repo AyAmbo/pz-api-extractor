@@ -1,0 +1,387 @@
+[
+  {
+    "pattern": "\\bCharacterProfessionDefinitionBuilder[.:]",
+    "message": "Class CharacterProfessionDefinitionBuilder was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bCharacterTraitDefinitionBuilder[.:]",
+    "message": "Class CharacterTraitDefinitionBuilder was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]Load(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.Load was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]canBeDone(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.canBeDone was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]doStage(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.doStage was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getCraftingSound(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getCraftingSound was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getDisplayName(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getDisplayName was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getItemsLua(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getItemsLua was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getItemsToKeep(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getItemsToKeep was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getKnownRecipe(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getKnownRecipe was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getName(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getName was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getNorthSprite(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getNorthSprite was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getPerksLua(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getPerksLua was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getPreviousStages(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getPreviousStages was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getRecipeName(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getRecipeName was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getSprite(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getSprite was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getThumpSound(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getThumpSound was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]getTimeNeeded(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.getTimeNeeded was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]playCompletionSound(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.playCompletionSound was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]new(?!_)\\b",
+    "message": "MultiStageBuilding.Stage.new was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding\\.Stage[.:]",
+    "message": "Class MultiStageBuilding.Stage was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding[.:]addStage(?!_)\\b",
+    "message": "MultiStageBuilding.addStage was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding[.:]getStage(?!_)\\b",
+    "message": "MultiStageBuilding.getStage was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding[.:]getStages(?!_)\\b",
+    "message": "MultiStageBuilding.getStages was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding[.:]new(?!_)\\b",
+    "message": "MultiStageBuilding.new was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "error",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bMultiStageBuilding[.:]",
+    "message": "Class MultiStageBuilding was removed in 42.15.0",
+    "suggestion": "Check the API docs for replacements",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoMovingObject[.:]setID(?!_)\\b",
+    "message": "IsoMovingObject.setID was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoWorld[.:]setDifficulty(?!_)\\b",
+    "message": "IsoWorld.setDifficulty was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoWorld[.:]isAnimRecorderActive(?!_)\\b",
+    "message": "IsoWorld.isAnimRecorderActive was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoWorld[.:]getDifficulty(?!_)\\b",
+    "message": "IsoWorld.getDifficulty was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bGameWindow[.:]readObjectChange(?!_)\\b",
+    "message": "GameWindow.readObjectChange was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bGameWindow[.:]WriteStringUTF(?!_)\\b",
+    "message": "GameWindow.WriteStringUTF was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bGameWindow[.:]ReadStringUTF(?!_)\\b",
+    "message": "GameWindow.ReadStringUTF was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bCore[.:]setDifficulty(?!_)\\b",
+    "message": "Core.setDifficulty was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bCore[.:]getDifficulty(?!_)\\b",
+    "message": "Core.getDifficulty was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bzombie\\.core\\.Language[.:]index(?!_)\\b",
+    "message": "zombie.core.Language.index was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bzombie\\.core\\.Language[.:]fromIndex(?!_)\\b",
+    "message": "zombie.core.Language.fromIndex was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bzombie\\.core\\.Language[.:]FromString(?!_)\\b",
+    "message": "zombie.core.Language.FromString was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bzombie\\.core\\.Language[.:]charset(?!_)\\b",
+    "message": "zombie.core.Language.charset was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIAnimatable[.:]getAnimationPlayerRecorder(?!_)\\b",
+    "message": "IAnimatable.getAnimationPlayerRecorder was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bTranslator[.:]getMultiStageBuild(?!_)\\b",
+    "message": "Translator.getMultiStageBuild was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bTranslator[.:]getCharset(?!_)\\b",
+    "message": "Translator.getCharset was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bTranslator[.:]addLanguageToList(?!_)\\b",
+    "message": "Translator.addLanguageToList was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoPlayer[.:]isPickingUpBody(?!_)\\b",
+    "message": "IsoPlayer.isPickingUpBody was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoPlayer[.:]getMouseAimVector(?!_)\\b",
+    "message": "IsoPlayer.getMouseAimVector was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoPlayer[.:]isPuttingDownBody(?!_)\\b",
+    "message": "IsoPlayer.isPuttingDownBody was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoPlayer[.:]isDraggingCorpseStateName(?!_)\\b",
+    "message": "IsoPlayer.isDraggingCorpseStateName was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoPlayer[.:]getControllerAimDir(?!_)\\b",
+    "message": "IsoPlayer.getControllerAimDir was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bCharacterTraitDefinition[.:]addCharacterTraitDefinition(?!_)\\b",
+    "message": "CharacterTraitDefinition.addCharacterTraitDefinition was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bCharacterProfessionDefinition[.:]addCharacterProfessionDefinition(?!_)\\b",
+    "message": "CharacterProfessionDefinition.addCharacterProfessionDefinition was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoGameCharacter[.:]isAnimRecorderActive(?!_)\\b",
+    "message": "IsoGameCharacter.isAnimRecorderActive was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoGameCharacter[.:]getUID(?!_)\\b",
+    "message": "IsoGameCharacter.getUID was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoGameCharacter[.:]getAnimationPlayerRecorder(?!_)\\b",
+    "message": "IsoGameCharacter.getAnimationPlayerRecorder was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoGameCharacter[.:]isAnimationRecorderActive(?!_)\\b",
+    "message": "IsoGameCharacter.isAnimationRecorderActive was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  },
+  {
+    "pattern": "\\bIsoGameCharacter[.:]setAnimRecorderActive(?!_)\\b",
+    "message": "IsoGameCharacter.setAnimRecorderActive was removed in 42.15.0",
+    "suggestion": "Check the API docs for the new API",
+    "severity": "warning",
+    "source": "auto-diff"
+  }
+]

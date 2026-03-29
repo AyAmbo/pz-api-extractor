@@ -1,0 +1,12 @@
+{
+  "id": "pz-migration-rules",
+  "name": "PZ Migration Rules",
+  "version": "42.15.0",
+  "type": "migration-rules",
+  "author": "Project Modzboid",
+  "description": "API compatibility rules for Project Zomboid. Covers 5 version transitions with automatic deprecation detection.",
+  "provides": {
+    "migrationVersions": "versions.json",
+    "scriptPropertyRules": "script-property-rules.json"
+  }
+}

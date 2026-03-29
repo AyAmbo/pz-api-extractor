@@ -1,0 +1,10 @@
+output/
+target/
+docs-site/
+docs-extension/
+docs-src/java/
+docs-src/lua/
+docs-src/events/
+docs-src/globals/
+docs-src/changelog/
+docs-src/index.rst

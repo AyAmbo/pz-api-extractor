@@ -1,0 +1,22 @@
+[package]
+name = "pz-api-extractor"
+version = "0.1.0"
+edition = "2021"
+description = "Extract, document, and diff Project Zomboid's Lua/Java API surface"
+license = "AGPL-3.0-only"
+repository = "https://github.com/AyAmbo/pz-api-extractor"
+authors = ["AyAmbo"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+walkdir = "1"
+clap = { version = "4", features = ["derive"] }
+cafebabe = "0.7"
+zip = "2"
+anyhow = "1"
+indexmap = { version = "2", features = ["serde"] }
+
+[dev-dependencies]
+tempfile = "3"

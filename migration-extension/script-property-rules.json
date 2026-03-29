@@ -1,0 +1,716 @@
+[
+  {
+    "blockType": "item",
+    "property": "AimingTime",
+    "message": "Property 'AimingTime' renamed to 'Aimingtime' in B42 (case change)",
+    "suggestion": "Rename to Aimingtime",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "AngleModifier",
+    "message": "Script property 'AngleModifier' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 combat system rewritten",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "Count",
+    "message": "Script property 'Count' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "CountDownSound",
+    "message": "Script property 'CountDownSound' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "DamageModifier",
+    "message": "Script property 'DamageModifier' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use MaxDamage/MinDamage instead",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "DisplayName",
+    "message": "Script property 'DisplayName' in item blocks was removed/changed in B42",
+    "suggestion": "Now defined via translation files, not scripts",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "EnduranceChange",
+    "message": "Script property 'EnduranceChange' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use enduranceChange (lowercase)",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "EngineLoudness",
+    "message": "Script property 'EngineLoudness' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ExtraDamage",
+    "message": "Script property 'ExtraDamage' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use MaxDamage/MinDamage",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "FatigueChange",
+    "message": "Script property 'FatigueChange' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use fatigueChange (lowercase)",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "FirePower",
+    "message": "Script property 'FirePower' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use MaxDamage/MinDamage instead",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "FluReduction",
+    "message": "Script property 'FluReduction' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use fluReduction (lowercase)",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "HairDye",
+    "message": "Script property 'HairDye' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "MaxHitCount",
+    "message": "Property 'MaxHitCount' renamed to 'MaxHitcount' in B42 (case change)",
+    "suggestion": "Rename to MaxHitcount",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "MinRangeModifier",
+    "message": "Script property 'MinRangeModifier' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "MinimumSwingTime",
+    "message": "Property 'MinimumSwingTime' renamed to 'MinimumSwingtime' in B42 (case change)",
+    "suggestion": "Rename to MinimumSwingtime",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "OBSOLETE",
+    "message": "Script property 'OBSOLETE' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "Obsolete",
+    "message": "Script property 'Obsolete' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "OnlyAcceptCategory",
+    "message": "Script property 'OnlyAcceptCategory' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "PainReduction",
+    "message": "Script property 'PainReduction' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "Poison",
+    "message": "Script property 'Poison' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "PoisonDetectionLevel",
+    "message": "Script property 'PoisonDetectionLevel' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ProjectileCount",
+    "message": "Property 'ProjectileCount' renamed to 'Projectilecount' in B42 (case change)",
+    "suggestion": "Rename to Projectilecount",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ReduceFoodSickness",
+    "message": "Script property 'ReduceFoodSickness' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ReloadTime",
+    "message": "Property 'ReloadTime' renamed to 'Reloadtime' in B42 (case change)",
+    "suggestion": "Rename to Reloadtime",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ReplaceOnUseOn",
+    "message": "Script property 'ReplaceOnUseOn' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ReplaceTypes",
+    "message": "Script property 'ReplaceTypes' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ShareDamage",
+    "message": "Script property 'ShareDamage' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "SuspensionCompression",
+    "message": "Property 'SuspensionCompression' should be 'suspensionCompression' (case change)",
+    "suggestion": "Rename to suspensionCompression",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "SuspensionDamping",
+    "message": "Property 'SuspensionDamping' should be 'suspensionDamping' (case change)",
+    "suggestion": "Rename to suspensionDamping",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "SwingTime",
+    "message": "Property 'SwingTime' renamed to 'Swingtime' in B42 (case change)",
+    "suggestion": "Rename to Swingtime",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "TeachedRecipes",
+    "message": "Script property 'TeachedRecipes' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use crafting system",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "ToolTip",
+    "message": "Script property 'ToolTip' in item blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 use Tooltip (capital T) or removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "TriggerExplosionTimer",
+    "message": "Script property 'TriggerExplosionTimer' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "Type",
+    "message": "Script property 'Type' in item blocks was removed/changed in B42",
+    "suggestion": "ItemType (e.g., ItemType = base:weapon)",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "UseForPoison",
+    "message": "Script property 'UseForPoison' in item blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "WheelFriction",
+    "message": "Property 'WheelFriction' should be 'wheelFriction' (case change)",
+    "suggestion": "Rename to wheelFriction",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "clothingExtraSubmenu",
+    "message": "Script property 'clothingExtraSubmenu' in item blocks was removed/changed in B42",
+    "suggestion": "Use ClothingExtraSubmenu (capital C)",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "critDmgMultiplier",
+    "message": "Property 'critDmgMultiplier' renamed to 'CritDmgMultiplier' in B42 (case change)",
+    "suggestion": "Rename to CritDmgMultiplier",
+    "severity": "warning"
+  },
+  {
+    "blockType": "item",
+    "property": "haveChamber",
+    "message": "Property 'haveChamber' renamed to 'HaveChamber' in B42 (case change)",
+    "suggestion": "Rename to HaveChamber",
+    "severity": "warning"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Aluminum",
+    "message": "Script property 'Aluminum' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "BakingSoda",
+    "message": "Script property 'BakingSoda' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "BellPepper",
+    "message": "Script property 'BellPepper' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "BlowTorch",
+    "message": "Script property 'BlowTorch' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Bowl",
+    "message": "Script property 'Bowl' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Broccoli",
+    "message": "Script property 'Broccoli' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "BroccoliSeed",
+    "message": "Script property 'BroccoliSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Bullets38",
+    "message": "Script property 'Bullets38' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Bullets44",
+    "message": "Script property 'Bullets44' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Bullets45",
+    "message": "Script property 'Bullets45' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Bullets9mm",
+    "message": "Script property 'Bullets9mm' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "CabbageSeed",
+    "message": "Script property 'CabbageSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "CarrotSeed",
+    "message": "Script property 'CarrotSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Carrots",
+    "message": "Script property 'Carrots' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Cigarettes",
+    "message": "Script property 'Cigarettes' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Comfrey",
+    "message": "Script property 'Comfrey' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "DuctTape",
+    "message": "Script property 'DuctTape' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Egg",
+    "message": "Script property 'Egg' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Eggplant",
+    "message": "Script property 'Eggplant' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "ElectronicsScrap",
+    "message": "Script property 'ElectronicsScrap' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "FishingLine",
+    "message": "Script property 'FishingLine' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Flour",
+    "message": "Script property 'Flour' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Glue",
+    "message": "Script property 'Glue' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "GunPowder",
+    "message": "Script property 'GunPowder' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "IronIngot",
+    "message": "Script property 'IronIngot' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Leek",
+    "message": "Script property 'Leek' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Log",
+    "message": "Script property 'Log' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Nails",
+    "message": "Script property 'Nails' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Newspaper",
+    "message": "Script property 'Newspaper' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Paperclip",
+    "message": "Script property 'Paperclip' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Pillow",
+    "message": "Script property 'Pillow' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Plank",
+    "message": "Script property 'Plank' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Plantain",
+    "message": "Script property 'Plantain' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "PotatoSeed",
+    "message": "Script property 'PotatoSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Radio.ElectricWire",
+    "message": "Script property 'Radio.ElectricWire' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "RedRadishSeed",
+    "message": "Script property 'RedRadishSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Screws",
+    "message": "Script property 'Screws' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Sheet",
+    "message": "Script property 'Sheet' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "ShotgunShells",
+    "message": "Script property 'ShotgunShells' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "SmallSheetMetal",
+    "message": "Script property 'SmallSheetMetal' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Stake",
+    "message": "Script property 'Stake' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "StrewberrieSeed",
+    "message": "Script property 'StrewberrieSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "TentPeg",
+    "message": "Script property 'TentPeg' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Thread",
+    "message": "Script property 'Thread' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "TomatoSeed",
+    "message": "Script property 'TomatoSeed' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Twine",
+    "message": "Script property 'Twine' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Vinegar",
+    "message": "Script property 'Vinegar' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Water",
+    "message": "Script property 'Water' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "WildGarlic",
+    "message": "Script property 'WildGarlic' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "WildGarlic2",
+    "message": "Script property 'WildGarlic2' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "Wire",
+    "message": "Script property 'Wire' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "WoodenStick",
+    "message": "Script property 'WoodenStick' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "farming.Cabbage",
+    "message": "Script property 'farming.Cabbage' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "farming.Potato",
+    "message": "Script property 'farming.Potato' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "farming.RedRadish",
+    "message": "Script property 'farming.RedRadish' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "recipe",
+    "property": "farming.Tomato",
+    "message": "Script property 'farming.Tomato' in recipe blocks was removed/changed in B42",
+    "suggestion": "Check B42 script documentation",
+    "severity": "info"
+  },
+  {
+    "blockType": "template",
+    "property": "backSignal",
+    "message": "Script property 'backSignal' in template blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "template",
+    "property": "professions",
+    "message": "Script property 'professions' in template blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 professions system rewritten",
+    "severity": "warning"
+  },
+  {
+    "blockType": "template",
+    "property": "spawnOffsetY",
+    "message": "Script property 'spawnOffsetY' in template blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  },
+  {
+    "blockType": "template",
+    "property": "traits",
+    "message": "Script property 'traits' in template blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 traits system rewritten",
+    "severity": "warning"
+  },
+  {
+    "blockType": "vehicle",
+    "property": "door",
+    "message": "Script property 'door' in vehicle blocks was removed/changed in B42",
+    "suggestion": "Removed \u2014 doors handled differently in B42",
+    "severity": "warning"
+  },
+  {
+    "blockType": "vehicle",
+    "property": "spawnOffsetY",
+    "message": "Script property 'spawnOffsetY' in vehicle blocks was removed/changed in B42",
+    "suggestion": "Removed",
+    "severity": "warning"
+  }
+]

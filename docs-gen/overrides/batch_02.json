@@ -1,0 +1,341 @@
+{
+  "JoypadData": {
+    "description": "JoypadData represents the state and focus-tracking data for a single gamepad/controller connected to the game. Each controller slot (up to 4 players in split-screen) gets its own JoypadData instance. It is the central object that the UI system uses to determine which element has joypad focus, and it is passed to all joypad-related callbacks on UI elements (onJoypadDown, onJoypadDirUp, onGainJoypadFocus, etc.).\n\nModders interact with JoypadData primarily when building UI panels that need controller support. Every ISPanel/ISUIElement callback for joypad input receives a JoypadData argument, and modders use the global helper functions setJoypadFocus() and getJoypadData() to manage focus. JoypadData also tracks focus history (prevfocus, prevprevfocus) so the system can return to the previous UI when a dialog closes.\n\nJoypadData lives alongside JoypadControllerData, which handles the raw hardware controller state (button presses, d-pad directions, timing). JoypadControllerData owns a reference to JoypadData and dispatches translated button events to the focused UI element through JoypadData. The two classes form a bridge between physical controller input and the ISPanel UI focus system.",
+    "notes": [
+      "Note: JoypadData is client-side only. The entire JoyPad system is skipped on servers (isServer() guard at top of JoyPadSetup.lua).",
+      "Note: Up to 4 JoypadData instances exist in JoypadState.joypads[], one per potential split-screen player.",
+      "Note: The 'focus' field is the critical property. Setting it to an ISPanel gives that panel joypad input. Setting it to nil returns movement control to the player character.",
+      "Warning: Always use setJoypadFocus(playerNum, control) instead of directly setting joypadData.focus, as the helper function maintains the focus history stack.",
+      "Warning: When the game is paused, button presses are blocked unless joypadData.activeWhilePaused is true."
+    ],
+    "tutorials": [
+      "Related: ISPanel — all joypad callbacks (onJoypadDown, onJoypadDirUp, etc.) are defined on ISPanel and its subclasses",
+      "Related: JoypadControllerData — manages the raw hardware state and dispatches events to JoypadData",
+      "Related: Joypad table — contains button constants (Joypad.AButton, Joypad.BButton, etc.) and button textures",
+      "See: Events.OnJoypadActivate for detecting when a controller is connected",
+      "See: ISPanelJoypad.lua for the ISPanel joypad callback implementations"
+    ],
+    "properties": {
+      "id": "The hardware controller ID (0-15). Set to -1 when no controller is assigned. Same value as the paired JoypadControllerData.id.",
+      "player": "The player number (0-3) this joypad is assigned to, or nil if not yet assigned to a player. Set when the player takes over a slot via the JoypadListBox.",
+      "controller": "Reference to the JoypadControllerData that owns this JoypadData. Nil if no physical controller is paired.",
+      "focus": "The ISPanel/ISUIElement that currently has joypad focus and receives all button/direction input. Set to nil to release focus and return movement control to the player character.",
+      "lastfocus": "The previous focus target, used internally by updateJoypadFocus() to detect focus changes and fire onGainJoypadFocus/onLoseJoypadFocus callbacks.",
+      "prevfocus": "One level of focus history. When setJoypadFocus() changes focus, the old focus is saved here. Used by setPrevFocusForPlayer() to restore focus when closing dialogs.",
+      "prevprevfocus": "Two levels of focus history. Allows restoring focus through nested dialog chains (e.g., inventory -> context menu -> confirmation dialog -> back to inventory).",
+      "isActive": "Boolean indicating whether this joypad slot is currently active (controller connected and recognized).",
+      "inMainMenu": "Boolean that is true when this joypad is controlling the main menu rather than in-game UI.",
+      "listBox": "Reference to the ISJoypadListBox shown when a controller first presses A to select a player slot.",
+      "isDoingNavigation": "Boolean that is true while the player holds RBumper to enter UI navigation mode, which allows cycling between UI panels.",
+      "currentNavigateUI": "The UI element being navigated to during navigation mode (RBumper held). Receives onJoypadNavigateUp/Down/Left/Right calls.",
+      "activeWhilePaused": "When true, this joypad can still interact with UI even while the game is paused. Set automatically when displaying the JoypadListBox."
+    },
+    "methods": {
+      "new": "Creates a new JoypadData instance with default values. Called internally during JoyPadSetup initialization. All fields are set to nil/false/-1 defaults. Modders do not normally call this directly.",
+      "setController": "Pairs this JoypadData with a JoypadControllerData. Clears any existing controller pairing on both sides before establishing the new link. Called internally by the activation system.",
+      "clearController": "Removes the controller pairing. Sets id to -1 and controller to nil. Also clears the reverse reference on the JoypadControllerData. Called when a controller is disconnected.",
+      "isConnected": "Returns true if this JoypadData has a paired controller and that controller is physically connected. Use this to check if the player's controller is still plugged in.",
+      "setActive": "Sets the isActive flag. Called by the activation/deactivation system. Modders should not call this directly.",
+      "isFocusOnElementOrDescendant": "Checks whether the current focus is the given UI element or any of its parent chain. Useful for determining if a joypad is focused somewhere inside a complex panel hierarchy. Returns true/false.",
+      "startNavigation": "Enters navigation mode (triggered by holding RBumper). Sets isDoingNavigation to true and calls onJoypadNavigateStart on the current focus element.",
+      "endNavigation": "Exits navigation mode (triggered by releasing RBumper). Sets isDoingNavigation to false and calls onJoypadNavigateEnd on the current navigation target."
+    },
+    "examples": {
+      "set_joypad_focus": "-- Give joypad focus to a panel when it opens\nfunction MyPanel:onButtonOpenPanel(button)\n    local panel = MyCustomPanel:new(100, 100, 400, 300)\n    panel:addToUIManager()\n    local playerNum = cycleContainerButton.playerNum or 0\n    local joypadData = getJoypadData(playerNum)\n    if joypadData then\n        setJoypadFocus(playerNum, panel)\n    end\nend",
+      "handle_joypad_buttons": "-- Handle joypad button presses in a custom panel\nfunction MyPanel:onJoypadDown(button, joypadData)\n    if button == Joypad.AButton then\n        -- Confirm / select\n        self:doConfirmAction()\n    elseif button == Joypad.BButton then\n        -- Cancel / close\n        self:close()\n        setJoypadFocus(joypadData.player, nil)\n    elseif button == Joypad.YButton then\n        -- Secondary action\n        self:doSecondaryAction()\n    end\nend",
+      "handle_joypad_directions": "-- Handle d-pad navigation in a custom panel\nfunction MyPanel:onJoypadDirUp(joypadData)\n    self.selectedIndex = math.max(1, self.selectedIndex - 1)\nend\n\nfunction MyPanel:onJoypadDirDown(joypadData)\n    self.selectedIndex = math.min(#self.items, self.selectedIndex + 1)\nend",
+      "restore_focus_on_close": "-- Properly restore previous focus when closing a dialog\nfunction MyDialog:close()\n    self:setVisible(false)\n    self:removeFromUIManager()\n    local playerNum = self.playerNum or 0\n    setPrevFocusForPlayer(playerNum)\nend"
+    }
+  },
+
+  "Vector3f": {
+    "description": "Vector3f is a 3-component floating-point vector from the JOML math library (org.joml.Vector3f), exposed to Lua through PZ's Java-Lua bridge. It represents positions, directions, and offsets in 3D space. In Project Zomboid, the coordinate system uses X and Y for the horizontal ground plane and Z for the vertical axis (height/floors).\n\nModders use Vector3f primarily when working with the tile geometry editor, animation systems, and any code that needs precise 3D positioning beyond simple integer tile coordinates. Most common gameplay code uses integer tile coordinates (getX/getY/getZ on IsoGridSquare), but Vector3f is needed for sub-tile precision, direction calculations, and the rendering/animation pipeline.\n\nVector3f follows a fluent API pattern where most methods return the vector itself (or a destination vector), allowing method chaining. Many methods have two forms: one that modifies the vector in-place and one that writes to a separate 'dest' vector, leaving the original unchanged. For performance-critical code, prefer reusing Vector3f instances rather than creating new ones each frame.",
+    "notes": [
+      "Note: This is the JOML library's Vector3f (org.joml.Vector3f), not a PZ-specific class. Full JOML documentation applies.",
+      "Note: In PZ's coordinate system, X and Y are the horizontal ground plane. Z is vertical (height). Floor 0 is ground level.",
+      "Warning: Creating Vector3f objects in hot loops (render/update) causes garbage collection pressure. Reuse instances by storing them as fields: self.tempVec = self.tempVec or Vector3f.new()",
+      "Note: Most methods modify the vector in-place and return self. Use the overload with a 'dest' parameter if you need to preserve the original.",
+      "Note: Angles are in radians, not degrees. Use math.rad() to convert from degrees."
+    ],
+    "tutorials": [
+      "Related: Vector2f for 2D vector operations (screen space, UI positioning)",
+      "Related: IsoGridSquare:getX()/getY()/getZ() for integer tile coordinates",
+      "Related: Matrix4f for transformation matrices used with mulPosition/mulDirection",
+      "Related: Quaternionf for rotation representations, used with rotate() and rotationTo()"
+    ],
+    "properties": {
+      "x": "The X component of the vector (horizontal axis, East-West in PZ world space). Access via the x() method.",
+      "y": "The Y component of the vector (horizontal axis, North-South in PZ world space). Access via the y() method.",
+      "z": "The Z component of the vector (vertical axis, height/floor level in PZ world space). Access via the z() method."
+    },
+    "methods": {
+      "new": "Creates a new Vector3f. Overloaded: new() creates a zero vector, new(d) sets all components to d, new(x,y,z) sets each component, new(otherVec) copies from another vector.",
+      "x": "Returns the X component as a number.",
+      "y": "Returns the Y component as a number.",
+      "z": "Returns the Z component as a number.",
+      "set": "Sets the components of this vector. Overloaded: set(x,y,z), set(otherVec), set(d) to set all components to d. Modifies in-place and returns self.",
+      "zero": "Sets all components to 0. Returns self.",
+      "add": "Adds to this vector. Overloaded: add(otherVec), add(x,y,z). Has dest variants that write to a separate vector. Returns self or dest.",
+      "sub": "Subtracts from this vector. Overloaded: sub(otherVec), sub(x,y,z). Has dest variants. Returns self or dest.",
+      "mul": "Multiplies this vector. Overloaded: mul(otherVec) for component-wise multiply, mul(scalar) for uniform scale, mul(x,y,z) for per-axis scale, mul(matrix) for matrix transformation. Returns self or dest.",
+      "div": "Divides this vector. Overloaded: div(otherVec), div(scalar), div(x,y,z). Returns self or dest.",
+      "dot": "Computes the dot product with another vector. Returns a number. Useful for checking if two directions face the same way (positive = same direction, negative = opposite).",
+      "cross": "Computes the cross product with another vector. Returns a vector perpendicular to both inputs. Useful for finding surface normals. Modifies self in-place unless dest is provided.",
+      "length": "Returns the magnitude (length) of the vector as a number. For comparing distances, prefer lengthSquared() to avoid the square root.",
+      "lengthSquared": "Returns the squared magnitude. Faster than length() since it avoids the square root. Use for distance comparisons: if a:distanceSquared(b) < threshold*threshold.",
+      "normalize": "Normalizes the vector to unit length (magnitude = 1). Useful for creating direction vectors. Overload normalize(length) scales to a specific length. Returns self or dest.",
+      "distance": "Returns the Euclidean distance to another vector or point (x,y,z). Useful for range checks between world positions.",
+      "distanceSquared": "Returns the squared distance. Faster than distance() for comparison purposes.",
+      "lerp": "Linearly interpolates between this vector and another by factor t (0.0 = this, 1.0 = other). Useful for smooth movement and animation. Returns self or dest.",
+      "negate": "Negates all components (reverses direction). Returns self or dest.",
+      "angle": "Returns the angle in radians between this vector and another. Range is [0, PI].",
+      "rotateX": "Rotates the vector around the X axis by the given angle in radians. Returns self or dest.",
+      "rotateY": "Rotates the vector around the Y axis by the given angle in radians. Returns self or dest.",
+      "rotateZ": "Rotates the vector around the Z axis by the given angle in radians. Returns self or dest.",
+      "rotate": "Rotates the vector by a Quaternionf. Returns self or dest.",
+      "floor": "Rounds all components down to the nearest integer. Useful for converting to tile coordinates. Returns self or dest.",
+      "ceil": "Rounds all components up to the nearest integer. Returns self or dest.",
+      "round": "Rounds all components to the nearest integer. Returns self or dest.",
+      "min": "Sets each component to the minimum of this vector and another. Useful for computing bounding box minimums. Returns self or dest.",
+      "max": "Sets each component to the maximum of this vector and another. Useful for computing bounding box maximums. Returns self or dest.",
+      "absolute": "Sets each component to its absolute value. Returns self or dest.",
+      "reflect": "Reflects this vector about the given normal vector. Useful for bounce/reflection calculations. Returns self or dest.",
+      "setComponent": "Sets a single component by index (0=x, 1=y, 2=z) to the given value. Returns self.",
+      "smoothStep": "Performs Hermite interpolation between this vector and v using factor t. Produces smoother transitions than lerp. Returns dest.",
+      "mulPosition": "Multiplies this vector as a position (w=1) by a 4x4 matrix. Applies translation. Returns self or dest.",
+      "mulDirection": "Multiplies this vector as a direction (w=0) by a 4x4 matrix. Ignores translation. Returns self or dest.",
+      "toString": "Returns a string representation like \"(x y z)\". Useful for debug logging."
+    },
+    "examples": {
+      "basic_creation_and_access": "-- Create vectors and access components\nlocal pos = Vector3f.new(10.5, 20.3, 0.0)\nlocal dir = Vector3f.new(1, 0, 0) -- unit vector pointing east\n\nprint(pos:x(), pos:y(), pos:z()) -- 10.5  20.3  0.0\nprint(pos:length()) -- magnitude of the vector",
+      "distance_check": "-- Check if two positions are within range\nlocal playerPos = Vector3f.new(100.0, 200.0, 0.0)\nlocal targetPos = Vector3f.new(105.0, 202.0, 0.0)\n\n-- Use distanceSquared for performance (avoid square root)\nlocal rangeSq = 10 * 10 -- 10 tile range squared\nif playerPos:distanceSquared(targetPos) < rangeSq then\n    print(\"Target is within range!\")\nend",
+      "direction_and_normalize": "-- Calculate direction from player to target\nlocal from = Vector3f.new(100, 200, 0)\nlocal to = Vector3f.new(110, 205, 0)\n\n-- Create direction vector (reuse a temp vector for performance)\nlocal dir = Vector3f.new(to)\ndir:sub(from):normalize()\n-- dir is now a unit vector pointing from -> to\n\n-- Move 5 units in that direction\nlocal moveVec = Vector3f.new(dir):mul(5.0)\nfrom:add(moveVec)",
+      "reuse_for_performance": "-- In render/update loops, reuse Vector3f instances\nfunction MyObject:update()\n    self.tempVec = self.tempVec or Vector3f.new()\n    self.tempVec:set(self.targetX, self.targetY, 0)\n    self.tempVec:sub(self.currentX, self.currentY, 0)\n    local dist = self.tempVec:length()\n    if dist > 0.01 then\n        self.tempVec:normalize():mul(self.speed)\n        self.currentX = self.currentX + self.tempVec:x()\n        self.currentY = self.currentY + self.tempVec:y()\n    end\nend",
+      "interpolation": "-- Smooth movement using lerp\nlocal start = Vector3f.new(0, 0, 0)\nlocal target = Vector3f.new(100, 50, 0)\n\n-- t goes from 0.0 to 1.0 over time\nlocal t = 0.5\nlocal result = Vector3f.new(start)\nresult:lerp(target, t)\n-- result is now (50, 25, 0) -- halfway between start and target"
+    }
+  },
+
+  "ISButton": {
+    "description": "ISButton is the standard clickable button widget in Project Zomboid's ISUI framework, derived from ISPanel. It is by far the most-used interactive UI element in the game and in mods. Buttons display a text title, an optional image, and respond to mouse clicks, mouse hover, and joypad input.\n\nTo create a button, call ISButton:new(x, y, width, height, title, clickTarget, onClickFunction) and add it as a child of a parent panel. The click callback receives the target object as its first argument, the button itself as its second, followed by any additional arguments set via setOnClick(). Buttons automatically expand their width to fit the title text if the provided width is too small.\n\nISButton supports background color animation on hover (via UITransition fade), blinking backgrounds and images for attention-drawing effects, icon images, overlay text, joypad focus rendering, tooltips, and repeat-while-pressed behavior for increment/decrement buttons. It integrates with PZ's sound system to play a UI activation sound on click.",
+    "notes": [
+      "Note: The constructor auto-expands width if the title text is wider than the specified width. The original width is stored in self.originalWidth.",
+      "Note: The onclick callback signature is: onclick(target, button, arg1, arg2, arg3, arg4). The target is the clicktarget passed to new().",
+      "Warning: setOnClick() has a bug in vanilla code where arg4 is set to arg3's value instead (self.onClickArgs = { arg1, arg2, arg3, arg3 }). If you need 4 arguments, set self.onClickArgs[4] manually.",
+      "Note: Disabled buttons (enable=false) render text in gray and have a red-tinted border. They do not fire click callbacks.",
+      "Note: The button plays the 'UIActivateButton' sound on click by default. Change it with setSound('activate', 'YourSoundName').",
+      "Warning: ISButton derives from ISPanel, not ISUIElement directly. All ISPanel methods (addChild, setVisible, removeFromUIManager, etc.) are available."
+    ],
+    "tutorials": [
+      "Related: ISPanel — parent class, provides addChild, setVisible, setWidth/Height, and layout methods",
+      "Related: ISLabel — for non-interactive text display",
+      "Related: ISTickBox — for checkbox/toggle controls",
+      "Related: ISCollapsableWindow — commonly used as the container for buttons in dialog windows",
+      "See: ISToolTip — the tooltip system that ISButton integrates with via the tooltip property"
+    ],
+    "properties": {
+      "title": "The text displayed on the button. Set via the constructor or setTitle(). Centered by default, left-aligned if titleLeft is true.",
+      "enable": "Boolean controlling whether the button is interactive. When false, the button renders grayed out and does not fire click callbacks. Use setEnable() to change (it also updates visual styling).",
+      "onclick": "The function called when the button is clicked (mouse up while pressed). Signature: onclick(target, button, arg1, arg2, arg3, arg4).",
+      "target": "The object passed as the first argument to onclick and other callbacks. Typically 'self' of the parent panel.",
+      "onClickArgs": "Array of up to 4 extra arguments passed to the onclick callback after target and button.",
+      "onmousedown": "Optional function called on mouse down. Signature: onmousedown(target, button, x, y).",
+      "onmouseover": "Optional function called every render frame while the mouse hovers over the button. Set via setOnMouseOverFunction().",
+      "onmouseoutfunction": "Optional function called when the mouse leaves the button area. Set via setOnMouseOutFunction().",
+      "font": "The UIFont used for the title text. Default is UIFont.Small. Change with setFont().",
+      "image": "Optional texture displayed centered on the button. Set via setImage(). Scaled to fit if larger than button, or centered if smaller.",
+      "textureColor": "RGBA color table {r,g,b,a} applied as tint to the image. Default is white (1,1,1,1). Set via setTextureRGBA() or setTextureColor().",
+      "textColor": "RGBA color table {r,g,b,a} for the title text. Default is white (1,1,1,1).",
+      "backgroundColor": "RGBA color table {r,g,b,a} for the button's background. Default is black (0,0,0,1). Set via setBackgroundRGBA().",
+      "backgroundColorMouseOver": "RGBA color table {r,g,b,a} for the background when mouse hovers. Default is dark gray (0.3,0.3,0.3,1). Set via setBackgroundColorMouseOverRGBA().",
+      "borderColor": "RGBA color table {r,g,b,a} for the border. Default is light gray (0.7,0.7,0.7,1). Set via setBorderRGBA().",
+      "displayBackground": "Boolean controlling whether the background rectangle is drawn. Default is true. Set to false for transparent/image-only buttons via setDisplayBackground().",
+      "tooltip": "String displayed as a tooltip when hovering. Set via setTooltip(). Supports newlines.",
+      "blinkBG": "When set to true, the background pulses between backgroundColor and backgroundColorMouseOver to draw attention.",
+      "blinkImage": "When set to true, the button image pulses its alpha between 0 and 1.",
+      "iconTexture": "Optional texture displayed to the left of the title, similar to joypad button prompts.",
+      "iconRight": "Optional texture drawn at the far right edge of the button (e.g., for dropdown arrows). Set the texture, then adjust iconRightWidth and iconRightHeight.",
+      "iconRightWidth": "Width of the right-side icon. Defaults to button height minus 2.",
+      "iconRightHeight": "Height of the right-side icon. Defaults to button height minus 2.",
+      "iconRightColor": "RGBA color table for the right-side icon tint. Default is white.",
+      "titleLeft": "When true, the title text is left-aligned (x=3) instead of centered.",
+      "yoffset": "Vertical pixel offset applied to the title text position. Default is 0. Useful for fine-tuning vertical text alignment.",
+      "overlayText": "Optional text drawn right-aligned at the bottom of the button. Set via setOverlayText(). Rendered in UIFont.Small with 50% alpha.",
+      "textureBackground": "Optional texture drawn as a background image behind the button, fading opposite to the hover fade.",
+      "mouseOver": "Boolean tracking whether the mouse is currently over the button. Updated automatically.",
+      "pressed": "Boolean tracking whether the button is currently pressed (mouse down). Updated automatically.",
+      "allowMouseUpProcessing": "When true, the onclick fires on any mouseUp over the button, even if the mouseDown did not start on this button.",
+      "sounds": "Table of sound names. sounds.activate is played on click (default 'UIActivateButton'). Change with setSound().",
+      "repeatWhilePressedFunc": "Function called repeatedly while the button is held down. Set via setRepeatWhilePressed(). Useful for increment/decrement buttons.",
+      "repeatWhilePressedTimer": "Milliseconds between repeated calls to repeatWhilePressedFunc while button is held. Default is 500ms.",
+      "joypadFocused": "Boolean set to true when this button has joypad focus. Causes a border to be drawn even if displayBackground is false.",
+      "isJoypad": "Boolean set by setJoypadButton(). When true, renders a joypad button texture to the left of the title.",
+      "joypadTexture": "The texture of the joypad button prompt shown when isJoypad is true.",
+      "joypadTextureWH": "Width and height of the joypad button texture. Default is 32."
+    },
+    "methods": {
+      "new": "Creates a new ISButton. Parameters: (x, y, width, height, title, clicktarget, onclick, onmousedown, allowMouseUpProcessing). Width auto-expands if the title text does not fit. Returns the new button instance.",
+      "initialise": "Initializes the button by calling ISPanel.initialise(). Must be called after new() and before adding to a parent panel or UI manager.",
+      "setTitle": "Sets the button's display text. Does not automatically resize the button; call setWidthToTitle() afterward if needed.",
+      "getTitle": "Returns the current title text string.",
+      "setOnClick": "Sets the click callback and up to 4 extra arguments. Signature: setOnClick(func, arg1, arg2, arg3, arg4). Replaces the onclick and onClickArgs.",
+      "setFont": "Sets the UIFont for the title text. Common values: UIFont.Small, UIFont.Medium, UIFont.Large, UIFont.NewSmall, UIFont.NewMedium, UIFont.NewLarge.",
+      "setImage": "Sets the button's icon texture. The image is centered in the button. If larger than the button, it is scaled to fit. Pass a texture obtained from getTexture().",
+      "setTextureColor": "Sets the image tint color from a Color object (Java). Internally converts to an RGBA table.",
+      "setTextureRGBA": "Sets the image tint color from individual r, g, b, a number values (0.0 to 1.0).",
+      "forceImageSize": "Forces the image to render at a specific width and height (scaled with aspect ratio), regardless of the image's actual size or the button's size.",
+      "setOverlayText": "Sets small text rendered right-aligned at the bottom-right of the button. Useful for showing counts, hotkeys, or secondary labels.",
+      "setEnable": "Enables or disables the button. When disabled: text renders gray, border turns red, image is tinted gray, and clicks are ignored. Saves original colors on first call so they can be restored on re-enable.",
+      "isEnabled": "Returns the current enable state (true/false).",
+      "setTooltip": "Sets the tooltip text shown when hovering over the button. Supports newlines. Pass nil to remove the tooltip.",
+      "setDisplayBackground": "Sets whether the background rectangle and border are drawn. Pass false for image-only or transparent buttons.",
+      "setBackgroundRGBA": "Sets the background color using r, g, b, a values (0.0 to 1.0).",
+      "setBackgroundColorMouseOverRGBA": "Sets the mouse-over highlight color using r, g, b, a values.",
+      "setBorderRGBA": "Sets the border color using r, g, b, a values.",
+      "enableAcceptColor": "Applies the game's 'good' highlight color (green) to the button background, hover, and border. Use for confirm/accept/OK buttons.",
+      "enableCancelColor": "Applies the game's 'bad' highlight color (red) to the button background, hover, and border. Use for cancel/delete/dangerous action buttons.",
+      "toggleAcceptCancel": "Convenience method: calls enableAcceptColor() if true, enableCancelColor() if false. Useful for toggling a button's visual meaning.",
+      "setWidthToTitle": "Resizes the button width to fit its current title text plus 10px padding. Optional minWidth parameter sets a minimum. Optional isJoypad parameter adds space for the joypad texture.",
+      "setRepeatWhilePressed": "Sets a function that fires repeatedly while the button is held down. The repeat interval is controlled by repeatWhilePressedTimer (default 500ms). Useful for scroll, zoom, or quantity adjustment buttons.",
+      "forceClick": "Programmatically triggers the button's click action without requiring a mouse event. Plays the activation sound and calls onclick with the stored arguments. Does nothing if the button is invisible or disabled.",
+      "setJoypadButton": "Configures the button to display a joypad button texture to the left of the title. Pass a texture from Joypad.Texture (e.g., Joypad.Texture.AButton).",
+      "clearJoypadButton": "Removes the joypad button texture from the button.",
+      "setJoypadFocused": "Sets whether this button appears as joypad-focused (draws a border highlight). Called automatically by the joypad focus system.",
+      "setOnMouseOverFunction": "Sets a callback function invoked every render frame while the mouse is over the button. Signature: func(target, button, mouseX, mouseY).",
+      "setOnMouseOutFunction": "Sets a callback function invoked when the mouse leaves the button area. Signature: func(target, button, dx, dy).",
+      "setSound": "Sets a sound for a specific action. Currently only 'activate' is used: setSound('activate', 'MySoundName').",
+      "setVisible": "Shows or hides the button. Overrides ISPanel.setVisible to also update the mouseOver state.",
+      "calculateLayout": "Calculates and applies layout dimensions. Ensures the button is at least as wide as its original width and the preferred width."
+    },
+    "examples": {
+      "basic_button": "-- Create a simple button and add it to a panel\nlocal btn = ISButton:new(\n    10,          -- x position\n    10,          -- y position\n    100,         -- width\n    25,          -- height\n    \"Click Me\",  -- title text\n    self,        -- click target (passed as first arg to callback)\n    self.onButtonClick  -- click callback function\n)\nbtn:initialise()\nbtn:instantiate()\nself:addChild(btn)",
+      "button_with_callback": "-- Define the click handler\nfunction MyPanel:onButtonClick(button)\n    -- 'self' is the target (MyPanel instance)\n    -- 'button' is the ISButton that was clicked\n    print(\"Button '\" .. button:getTitle() .. \"' was clicked!\")\nend\n\n-- Create button with extra arguments\nlocal btn = ISButton:new(10, 10, 100, 25, \"Do Thing\", self, self.onDoThing)\nbtn:setOnClick(self.onDoThing, \"extraArg1\", 42)\n-- Callback receives: onDoThing(self, button, \"extraArg1\", 42)",
+      "styled_buttons": "-- Create accept and cancel buttons with game-standard colors\nlocal okBtn = ISButton:new(10, 10, 100, 25, getText(\"UI_Ok\"), self, self.onOk)\nokBtn:initialise()\nokBtn:instantiate()\nokBtn:enableAcceptColor()  -- green styling\n\nlocal cancelBtn = ISButton:new(120, 10, 100, 25, getText(\"UI_Cancel\"), self, self.onCancel)\ncancelBtn:initialise()\ncancelBtn:instantiate()\ncancelBtn:enableCancelColor()  -- red styling",
+      "image_button": "-- Create an icon button without background\nlocal iconBtn = ISButton:new(10, 10, 32, 32, \"\", self, self.onIconClick)\niconBtn:initialise()\niconBtn:instantiate()\niconBtn:setImage(getTexture(\"media/ui/myModIcon.png\"))\niconBtn:setDisplayBackground(false)  -- transparent bg\niconBtn:setTooltip(\"My action tooltip\")",
+      "repeat_button": "-- Create a button that fires repeatedly while held\nlocal incrementBtn = ISButton:new(10, 10, 30, 25, \"+\", self, self.onIncrement)\nincrementBtn:initialise()\nincrementBtn:instantiate()\nincrementBtn:setRepeatWhilePressed(self.onIncrement)\nincrementBtn.repeatWhilePressedTimer = 200  -- fire every 200ms while held\n\nfunction MyPanel:onIncrement(button)\n    self.value = self.value + 1\n    self.valueLabel:setName(tostring(self.value))\nend",
+      "dynamic_enable_disable": "-- Enable/disable based on game state\nfunction MyPanel:updateButtons()\n    local player = getPlayer()\n    local hasItem = player:getInventory():contains(\"Base.Hammer\")\n    self.buildButton:setEnable(hasItem)\n    if not hasItem then\n        self.buildButton:setTooltip(\"Requires a hammer\")\n    else\n        self.buildButton:setTooltip(nil)\n    end\nend"
+    }
+  },
+
+  "ByteBuffer": {
+    "description": "ByteBuffer (java.nio.ByteBuffer) is the underlying binary data container used throughout Project Zomboid's networking and serialization systems. In the game's architecture, ByteBuffer is not used directly by Lua modders. Instead, PZ wraps it with ByteBufferWriter and ByteBufferReader classes for structured packet reading and writing. These are used internally by the game's sendServerCommand/sendClientCommand system.\n\nFor modders, the practical networking API is sendServerCommand() and sendClientCommand(), which handle serialization automatically using Lua tables. Direct ByteBuffer manipulation is only relevant if you are working with low-level networking extensions, custom packet types, or interacting with Vector3f serialization (Vector3f can read/write to ByteBuffer via its set/get methods).\n\nByteBuffer itself is a Java NIO class that stores a sequence of bytes with a current read/write position. It supports reading and writing primitive types (byte, short, int, float, double, long) at the current position, which advances automatically. The companion PZ classes ByteBufferWriter and ByteBufferReader provide additional methods for PZ-specific types like strings, game objects, and coordinates.",
+    "notes": [
+      "Note: Modders almost never need to use ByteBuffer directly. Use sendServerCommand(module, command, argsTable) and the Events.OnServerCommand/OnClientCommand callbacks for mod networking.",
+      "Note: ByteBufferWriter and ByteBufferReader are PZ wrappers around java.nio.ByteBuffer. They are exposed to Lua but have limited snapshot documentation.",
+      "Warning: ByteBuffer has a fixed capacity. Writing beyond capacity will throw a BufferOverflowException. The game manages buffer allocation internally.",
+      "Warning: Read and write order must match exactly. If you putInt then putFloat on the writer side, you must getInt then getFloat in the same order on the reader side.",
+      "Note: ByteBuffer uses big-endian byte order by default in PZ's networking code."
+    ],
+    "tutorials": [
+      "Related: sendServerCommand(module, command, argsTable) — the standard way to send data from client to server in mods",
+      "Related: sendClientCommand(module, command, argsTable) — sends data from server to client",
+      "Related: Events.OnServerCommand — event fired on server when a client sends a command",
+      "Related: Events.OnClientCommand — event fired on client when the server sends a command",
+      "Related: Vector3f — can serialize to/from ByteBuffer via set(ByteBuffer) and get(ByteBuffer)",
+      "Related: LuaNet — higher-level networking utility built on sendServerCommand/sendClientCommand"
+    ],
+    "properties": {
+      "bb": "The underlying java.nio.ByteBuffer instance (on ByteBufferWriter/ByteBufferReader). Not typically accessed directly."
+    },
+    "methods": {
+      "put_byte": "Writes a single byte (0-255) at the current position and advances. Java method: put(byte).",
+      "put_short": "Writes a 16-bit signed integer (-32768 to 32767) at the current position and advances. Java method: putShort(short).",
+      "put_int": "Writes a 32-bit signed integer at the current position and advances. Java method: putInt(int).",
+      "put_float": "Writes a 32-bit floating-point number at the current position and advances. Java method: putFloat(float).",
+      "put_double": "Writes a 64-bit floating-point number at the current position and advances. Java method: putDouble(double).",
+      "put_long": "Writes a 64-bit signed integer at the current position and advances. Java method: putLong(long).",
+      "get_byte": "Reads a single byte from the current position and advances. Java method: get(). Returns a number (0-255).",
+      "get_short": "Reads a 16-bit signed integer from the current position and advances. Java method: getShort(). Returns a number.",
+      "get_int": "Reads a 32-bit signed integer from the current position and advances. Java method: getInt(). Returns a number.",
+      "get_float": "Reads a 32-bit floating-point number from the current position and advances. Java method: getFloat(). Returns a number.",
+      "get_double": "Reads a 64-bit floating-point number from the current position and advances. Java method: getDouble(). Returns a number.",
+      "get_long": "Reads a 64-bit signed integer from the current position and advances. Java method: getLong(). Returns a number.",
+      "position": "Gets or sets the current read/write position in the buffer. position() returns the current position. position(newPos) sets it.",
+      "limit": "Gets or sets the buffer's limit (the maximum readable/writable position). limit() returns the limit. limit(newLimit) sets it.",
+      "remaining": "Returns the number of bytes between the current position and the limit. Useful for checking if there is more data to read.",
+      "capacity": "Returns the total capacity of the buffer in bytes.",
+      "flip": "Flips the buffer from write mode to read mode: sets limit to current position, then sets position to 0. Call after writing and before reading.",
+      "clear": "Clears the buffer: sets position to 0 and limit to capacity. Does not erase data, just resets the cursors.",
+      "rewind": "Resets position to 0 without changing the limit. Useful for re-reading data from the beginning."
+    },
+    "examples": {
+      "mod_networking_standard": "-- The STANDARD way to do mod networking (preferred over raw ByteBuffer)\n-- Client side: send a command to the server\nlocal args = {\n    x = player:getX(),\n    y = player:getY(),\n    z = player:getZ(),\n    itemType = \"Base.Axe\",\n    amount = 3\n}\nsendClientCommand(player, \"MyMod\", \"spawnItem\", args)",
+      "mod_networking_receive": "-- Server side: receive and process the command\nlocal function onClientCommand(module, command, player, args)\n    if module ~= \"MyMod\" then return end\n    \n    if command == \"spawnItem\" then\n        local sq = getCell():getGridSquare(args.x, args.y, args.z)\n        if sq then\n            for i = 1, args.amount do\n                sq:AddWorldInventoryItem(args.itemType, 0.5, 0.5, 0.0)\n            end\n        end\n        -- Send confirmation back to client\n        sendServerCommand(player, \"MyMod\", \"spawnConfirm\", { success = true })\n    end\nend\nEvents.OnClientCommand.Add(onClientCommand)",
+      "luanet_networking": "-- Using LuaNet for structured networking (higher-level API)\n-- LuaNet internally uses sendServerCommand/sendClientCommand\n-- which internally use ByteBuffer serialization\nLuaNet = require('Util/LuaNet')\n\nlocal myNet = LuaNet:new('MyModNet')\n\nmyNet:newPacket('syncData', function(player, args)\n    -- Handle received data on server\n    print('Received sync from ' .. player:getUsername())\n    print('Value: ' .. tostring(args.value))\nend)",
+      "vector3f_with_bytebuffer": "-- Vector3f can serialize to/from ByteBuffer\n-- This is used internally by the engine for position sync\nlocal pos = Vector3f.new(10.5, 20.3, 0.0)\n\n-- Write position to a ByteBuffer (engine-level)\n-- pos:get(byteBuffer)  -- writes 12 bytes (3 floats)\n\n-- Read position from a ByteBuffer (engine-level)\n-- local readPos = Vector3f.new()\n-- readPos:set(byteBuffer)  -- reads 12 bytes"
+    }
+  },
+
+  "ISBaseTimedAction": {
+    "description": "ISBaseTimedAction is the base class for all timed (progress-bar) actions in Project Zomboid. Every action that takes time — eating food, reading books, building walls, reloading weapons, crafting items, and hundreds more — derives from this class. It provides the lifecycle framework: validation, timing with progress bar, animation control, and completion/cancellation handling.\n\nTo create a custom timed action, derive from ISBaseTimedAction using :derive(), then override the key lifecycle methods: isValid() to check if the action can continue each tick, start() to set up animations and sounds, update() for per-tick logic, perform() for completion logic, and stop() for cancellation cleanup. Set self.maxTime in the constructor to control duration in ticks (roughly 1 tick per frame). The engine automatically adjusts maxTime based on the character's mood, drunkenness, and hand injuries via adjustMaxTime().\n\nActions are queued through ISTimedActionQueue, not executed directly. Call ISTimedActionQueue.add(action) to queue an action or action:addAfter(nextAction) to chain actions sequentially. The queue manages action lifecycle, calling create() to build the underlying Java LuaTimedAction, then begin() to start execution. Multiple actions can be queued and execute in sequence.",
+    "notes": [
+      "Note: maxTime is in ticks (roughly frames). At 30fps, maxTime=150 is about 5 seconds. Set maxTime=-1 for instant actions (complete in one tick).",
+      "Warning: adjustMaxTime() is called automatically in create(). It increases maxTime based on unhappiness, drunkenness, and hand injury pain. If you override maxTime after create(), call adjustMaxTime() yourself or set it in start().",
+      "Note: The 'character' field is the IsoGameCharacter performing the action. It is set in the constructor and available in all lifecycle methods.",
+      "Note: isValid() is called every tick. If it returns false, the action is stopped (stop() is called). Keep it lightweight.",
+      "Warning: Always call ISBaseTimedAction.perform(self) at the END of your perform() override to properly complete the action and advance the queue. Forgetting this will softlock the action queue.",
+      "Warning: Always call ISBaseTimedAction.stop(self) at the END of your stop() override to properly reset the queue. Forgetting this will break the action queue.",
+      "Note: stopOnWalk, stopOnRun, and stopOnAim default to true. Set to false if your action should continue while the character moves.",
+      "Note: The ignoreHandsWounds field can be set to true to prevent hand injury penalties from increasing action duration."
+    ],
+    "tutorials": [
+      "Related: ISTimedActionQueue — manages the queue of actions per character. Use ISTimedActionQueue.add(action) to queue.",
+      "Related: ISEatFoodAction — good example of a complete timed action with validation, animation, and sound",
+      "Related: ISCraftAction — example of crafting-related timed action",
+      "Related: ISBuildAction — example of construction timed action",
+      "Related: LuaTimedActionNew — the Java-side action object created by create(). Handles the progress bar rendering and engine integration.",
+      "See: Events.OnDoTileBuilding2 for hooking into construction actions",
+      "See: ISLogSystem.logAction() which is called automatically on action completion for server logging"
+    ],
+    "properties": {
+      "character": "The IsoGameCharacter (typically IsoPlayer) performing this action. Set in the constructor. Available in all lifecycle methods.",
+      "maxTime": "Duration of the action in ticks. Set this in your constructor. -1 means instant. Automatically modified by adjustMaxTime() which factors in mood, drunkenness, and hand injuries.",
+      "action": "The underlying Java LuaTimedAction object. Created by create() and used for animation control, progress tracking, and engine integration. Access after create() has been called.",
+      "stopOnWalk": "Boolean (default true). If true, the action is cancelled when the character starts walking.",
+      "stopOnRun": "Boolean (default true). If true, the action is cancelled when the character starts running.",
+      "stopOnAim": "Boolean (default true). If true, the action is cancelled when the character starts aiming.",
+      "caloriesModifier": "Multiplier for calorie consumption during this action. Default is 1.",
+      "ignoreHandsWounds": "When true, hand/forearm injuries do not increase action duration. Set to true for actions that do not use hands.",
+      "retriggerLastAction": "When true, preserves the character's last action for retriggering (used by some repeatable actions like reading)."
+    },
+    "methods": {
+      "new": "Constructor. Takes (character) as the only parameter. Sets up defaults: stopOnWalk=true, stopOnRun=true, stopOnAim=true, maxTime=-1, caloriesModifier=1. Subclasses should call ISBaseTimedAction.new(self, character) and then set their own fields.",
+      "isValidStart": "Called once before the action starts. Return false to prevent the action from beginning. Default returns true. Override to check preconditions like inventory contents, proximity, or character state.",
+      "isValid": "Called every tick while the action is running. Return false to cancel the action (stop() will be called). Override to verify ongoing validity: is the item still in inventory? Is the character still near the target?",
+      "start": "Called once when the action actually begins execution. Override to play sounds, set animations (setActionAnim), equip items, set the job type label, and initialize job delta. This is where you set up the visual state of the action.",
+      "update": "Called every tick while the action is running. Override for ongoing per-tick logic: update progress displays, play looping sounds, check intermediate conditions. Access the progress with getJobDelta() (0.0 to 1.0).",
+      "perform": "Called when the action completes successfully (progress reaches 100%). Override to apply the action's effects: add items, modify stats, etc. IMPORTANT: Always call ISBaseTimedAction.perform(self) at the end to advance the queue and log the action.",
+      "stop": "Called when the action is cancelled (isValid returned false, or character walked/ran/aimed). Override to clean up: stop sounds, reset animations, restore state. IMPORTANT: Always call ISBaseTimedAction.stop(self) at the end to reset the queue.",
+      "forceComplete": "Forces the action to complete immediately, jumping to perform(). Called on the underlying Java action object.",
+      "forceStop": "Forces the action to stop immediately without completing. Called on the underlying Java action object.",
+      "forceCancel": "Called when an action is removed from the queue without ever being started. Override to clean up any resources allocated during construction.",
+      "waitToStart": "Called each tick before start(). If it returns true, the action waits (e.g., character is turning to face a target). Return false when ready to start. Default returns false.",
+      "getDuration": "Returns maxTime. Used by the queue to determine how long the action takes.",
+      "setTime": "Sets maxTime to a new value. Call before the action is queued, or during start() before create().",
+      "setCurrentTime": "Sets the current progress time on the underlying Java action. Can be used to jump forward in progress.",
+      "getJobDelta": "Returns the current progress as a float from 0.0 (just started) to 1.0 (about to complete). Use in update() to implement staged logic.",
+      "setJobDelta": "Manually sets the progress bar position. Useful for actions that track progress differently from elapsed time.",
+      "resetJobDelta": "Resets the progress bar to 0.",
+      "adjustMaxTime": "Modifies maxTime based on character state: unhappiness (+up to 100%), drunkenness (+up to 100%), hand/forearm pain (variable), and body temperature. Called automatically in create(). Returns the adjusted time.",
+      "setActionAnim": "Sets the character's animation during this action. Pass an animation name string and optionally a boolean for whether to display held item models. Must be called after create() (typically in start()).",
+      "setOverrideHandModels": "Overrides the items displayed in the character's hands during the action. Pass primary hand item, secondary hand item, and optionally a boolean to reset models afterward.",
+      "setAnimVariable": "Sets an animation variable on the underlying action. Used to control animation blend trees and state machines.",
+      "overrideWeaponType": "Temporarily overrides the character's weapon type for animation purposes during the action.",
+      "restoreWeaponType": "Restores the character's original weapon type after overrideWeaponType().",
+      "addAfter": "Chains another action to run after this one completes. Returns the queued action. Shorthand for ISTimedActionQueue.addAfter(self, action).",
+      "begin": "Internal method that creates the Java-side action and starts it on the character. Called by the queue, not by modders directly.",
+      "create": "Internal method that creates the LuaTimedActionNew Java object and calls adjustMaxTime(). Called by begin().",
+      "beginAddingActions": "Marks the start of a batch of addAfter() calls. Used internally to track whether any follow-up actions were added.",
+      "endAddingActions": "Ends a batch of addAfter() calls. Returns true if any actions were added during the batch.",
+      "getDeltaModifiers": "Override point for modifying action speed. Called with a deltas table. Can be used to implement skill-based speed bonuses.",
+      "isStarted": "Returns true if the underlying Java action has started execution.",
+      "isUsingTimeout": "Returns true (default). If false, the action runs indefinitely until isValid returns false or forceComplete/forceStop is called."
+    },
+    "examples": {
+      "minimal_timed_action": "-- A minimal custom timed action\nrequire 'TimedActions/ISBaseTimedAction'\n\nISMyAction = ISBaseTimedAction:derive('ISMyAction')\n\nfunction ISMyAction:isValid()\n    -- Check if action can continue\n    return self.character:getInventory():contains(self.item)\nend\n\nfunction ISMyAction:start()\n    -- Set animation and progress bar label\n    self:setActionAnim('Loot')\n    self.item:setJobType('Doing my thing')\n    self.item:setJobDelta(0.0)\nend\n\nfunction ISMyAction:update()\n    -- Update progress display on the item\n    self.item:setJobDelta(self:getJobDelta())\nend\n\nfunction ISMyAction:stop()\n    -- Clean up on cancellation\n    self.item:setJobDelta(0.0)\n    ISBaseTimedAction.stop(self)  -- REQUIRED\nend\n\nfunction ISMyAction:perform()\n    -- Apply the effect on completion\n    self.item:setJobDelta(0.0)\n    self.character:getXp():AddXP(Perks.Cooking, 5)\n    ISBaseTimedAction.perform(self)  -- REQUIRED\nend\n\nfunction ISMyAction:new(character, item)\n    local o = ISBaseTimedAction.new(self, character)\n    o.item = item\n    o.maxTime = 200  -- ~6.7 seconds at 30fps\n    o.stopOnWalk = true\n    return o\nend",
+      "queue_action": "-- Queue the action from a context menu\nlocal function onMyAction(playerObj, item)\n    local action = ISMyAction:new(playerObj, item)\n    ISTimedActionQueue.add(action)\nend\n\n-- Add to right-click context menu\nlocal function onFillWorldObjectContextMenu(player, context, worldobjects, test)\n    if test then return true end\n    local playerObj = getSpecificPlayer(player)\n    local item = playerObj:getInventory():getFirstTypeRecurse('Base.MyItem')\n    if item then\n        context:addOption('Do My Thing', playerObj, onMyAction, item)\n    end\nend\nEvents.OnFillWorldObjectContextMenu.Add(onFillWorldObjectContextMenu)",
+      "chained_actions": "-- Queue multiple actions in sequence\nlocal function doMultiStepTask(playerObj, item, target)\n    -- Step 1: Walk to target (handled by the queue's walk-to system)\n    -- Step 2: Open container\n    local openAction = ISOpenContainerAction:new(playerObj, target)\n    ISTimedActionQueue.add(openAction)\n    \n    -- Step 3: Transfer item (runs after open completes)\n    local transferAction = ISInventoryTransferAction:new(playerObj, item, \n        playerObj:getInventory(), target:getInventory())\n    openAction:addAfter(transferAction)\nend",
+      "staged_action": "-- An action with different phases based on progress\nfunction ISMyComplexAction:update()\n    local delta = self:getJobDelta()\n    \n    if delta < 0.3 and not self.startedPhase1 then\n        -- Phase 1: preparation\n        self.character:playSound('PrepareSound')\n        self.startedPhase1 = true\n    elseif delta >= 0.3 and delta < 0.7 and not self.startedPhase2 then\n        -- Phase 2: main work\n        self:setActionAnim('Craft')\n        self.character:playSound('WorkSound')\n        self.startedPhase2 = true\n    elseif delta >= 0.7 and not self.startedPhase3 then\n        -- Phase 3: finishing\n        self:setActionAnim('Loot')\n        self.startedPhase3 = true\n    end\nend",
+      "action_that_continues_while_walking": "-- An action that does not stop when the character walks\nfunction ISMyMobileAction:new(character)\n    local o = ISBaseTimedAction.new(self, character)\n    o.maxTime = 300\n    o.stopOnWalk = false   -- continue while walking\n    o.stopOnRun = true     -- but stop if running\n    o.stopOnAim = false    -- and continue while aiming\n    o.ignoreHandsWounds = true  -- hand injuries don't slow this down\n    return o\nend"
+    }
+  }
+}

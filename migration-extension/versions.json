@@ -1,0 +1,85 @@
+{
+  "versions": [
+    {
+      "from": "41.78.16",
+      "to": "42.15.0",
+      "rulesFile": "rules-41.78.16-to-42.15.0.json",
+      "ruleCount": 2544,
+      "summary": {
+        "classesAdded": 2599,
+        "classesRemoved": 168,
+        "classesChanged": 1114,
+        "methodsAdded": 16693,
+        "methodsRemoved": 2551,
+        "eventsAdded": 31,
+        "eventsRemoved": 10,
+        "eventsChanged": 54
+      }
+    },
+    {
+      "from": "42.12.0",
+      "to": "42.15.0",
+      "rulesFile": "rules-42.12.0-to-42.15.0.json",
+      "ruleCount": 3287,
+      "summary": {
+        "classesAdded": 1303,
+        "classesRemoved": 194,
+        "classesChanged": 708,
+        "methodsAdded": 3532,
+        "methodsRemoved": 3415,
+        "eventsAdded": 1,
+        "eventsRemoved": 44,
+        "eventsChanged": 15
+      }
+    },
+    {
+      "from": "42.12.3",
+      "to": "42.15.0",
+      "rulesFile": "rules-42.12.3-to-42.15.0.json",
+      "ruleCount": 1280,
+      "summary": {
+        "classesAdded": 119,
+        "classesRemoved": 52,
+        "classesChanged": 383,
+        "methodsAdded": 1258,
+        "methodsRemoved": 1192,
+        "eventsAdded": 1,
+        "eventsRemoved": 44,
+        "eventsChanged": 15
+      }
+    },
+    {
+      "from": "42.13.0",
+      "to": "42.15.0",
+      "rulesFile": "rules-42.13.0-to-42.15.0.json",
+      "ruleCount": 745,
+      "summary": {
+        "classesAdded": 44,
+        "classesRemoved": 31,
+        "classesChanged": 254,
+        "methodsAdded": 356,
+        "methodsRemoved": 714,
+        "eventsAdded": 0,
+        "eventsRemoved": 0,
+        "eventsChanged": 0
+      }
+    },
+    {
+      "from": "42.14.0",
+      "to": "42.15.0",
+      "rulesFile": "rules-42.14.0-to-42.15.0.json",
+      "ruleCount": 55,
+      "summary": {
+        "classesAdded": 8,
+        "classesRemoved": 4,
+        "classesChanged": 95,
+        "methodsAdded": 94,
+        "methodsRemoved": 51,
+        "eventsAdded": 0,
+        "eventsRemoved": 0,
+        "eventsChanged": 0
+      }
+    }
+  ],
+  "latestVersion": "42.15.0"
+}

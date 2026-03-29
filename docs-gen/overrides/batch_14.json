@@ -1,0 +1,257 @@
+{
+  "BloodBodyPartType": {
+    "description": "BloodBodyPartType is a Java enum (zombie.characterTextures.BloodBodyPartType) that defines the body-part regions used by the character visual system for rendering blood splatter, dirt, and clothing holes. Each enum constant maps to one or more CharacterMask.Part entries that control which pixels on the character texture sheet are affected when blood or grime is applied.\n\nModders interact with BloodBodyPartType whenever they need to programmatically add or remove blood, dirt, or holes on a character or zombie. The most common pattern is converting a BodyPartType (from the health/damage system) into a BloodBodyPartType (for the visual system) using `BloodBodyPartType.FromIndex(BodyPartType.ToIndex(bpt))`, since the two enums share an index mapping.\n\nNote that BloodBodyPartType is purely visual -- it does not affect health, infection, or damage calculations. Those are handled by BodyPartType and the BodyDamage system. BloodBodyPartType has 19 constants (Hand_L through Back, plus the sentinel MAX) and is available on both client and server, though visual effects are only rendered client-side.",
+    "notes": [
+      "Note: BloodBodyPartType indices are zero-based. When iterating, loop from 0 to MAX:index()-1, or equivalently from i=1 to MAX:index() using FromIndex(i-1).",
+      "Note: BloodBodyPartType includes a 'Back' constant that has no direct BodyPartType equivalent -- it covers the rear torso area for backpack dirt and blood.",
+      "Warning: The index mapping between BloodBodyPartType and BodyPartType is not guaranteed to be stable across game versions. Always use FromIndex/ToIndex for conversion rather than hardcoding integer values."
+    ],
+    "tutorials": [
+      "Related: BodyPartType for the health/damage body part system that maps onto these visual regions",
+      "Related: IsoGameCharacter:addBlood(), addDirt(), addHole(), addBasicPatch() for applying visuals using this enum",
+      "Related: HumanVisual:setBlood(), setDirt() for directly setting blood/dirt levels on specific body parts",
+      "See: ISWashYourself for the canonical example of iterating all BloodBodyPartType values to clean a character"
+    ],
+    "properties": {
+      "Hand_L": "Left hand region. Covers the left hand area of the character texture. Index 0.",
+      "Hand_R": "Right hand region. Covers the right hand area of the character texture. Index 1.",
+      "ForeArm_L": "Left forearm region. Index 2.",
+      "ForeArm_R": "Right forearm region. Index 3.",
+      "UpperArm_L": "Left upper arm region. Index 4.",
+      "UpperArm_R": "Right upper arm region. Index 5.",
+      "Torso_Upper": "Upper torso (chest) region. Index 6.",
+      "Torso_Lower": "Lower torso (abdomen) region. Index 7.",
+      "Head": "Head region, including the face. Index 8.",
+      "Neck": "Neck region. Index 9.",
+      "Groin": "Groin region. Index 10.",
+      "UpperLeg_L": "Left upper leg (thigh) region. Index 11.",
+      "UpperLeg_R": "Right upper leg (thigh) region. Index 12.",
+      "LowerLeg_L": "Left lower leg (shin) region. Index 13.",
+      "LowerLeg_R": "Right lower leg (shin) region. Index 14.",
+      "Foot_L": "Left foot region. Index 15.",
+      "Foot_R": "Right foot region. Index 16.",
+      "Back": "Back/rear torso region. Used for backpack-related dirt and blood. Index 17. Has no direct BodyPartType counterpart.",
+      "MAX": "Sentinel value marking the end of the enum. Not a valid body part -- used as an upper bound for iteration via MAX:index()."
+    },
+    "methods": {
+      "getCharacterMaskParts": "Returns the array of CharacterMask.Part entries associated with this body part. These define which pixel regions on the character texture sheet are painted when blood/dirt is applied. Used internally by the rendering system.",
+      "getDisplayName": "Returns the localized, human-readable display name for this blood body part (e.g., 'Left Hand'). Useful for UI display in health panels or tooltip overlays.",
+      "index": "Returns the zero-based integer index of this enum constant. Use this for iteration or for converting to BodyPartType indices. Example: BloodBodyPartType.Head:index() returns 8.",
+      "FromIndex": "Static method. Returns the BloodBodyPartType constant at the given zero-based index. Use this to convert from an integer back to an enum value. Returns nil/invalid for out-of-range indices.",
+      "FromString": "Static method. Returns the BloodBodyPartType constant matching the given string name (e.g., 'Head', 'Hand_L'). Case-sensitive. Returns nil if no match is found.",
+      "ToIndex": "Static method. Converts a BloodBodyPartType constant to its zero-based integer index. Equivalent to calling :index() on the constant directly, but accepts the value as a parameter.",
+      "valueOf": "Standard Java enum method. Returns the BloodBodyPartType constant with the given name. Throws an error if the name does not match any constant. Prefer FromString for safer lookups.",
+      "values": "Static method. Returns an array of all BloodBodyPartType constants in declaration order. Useful for iterating over all body parts, though the MAX:index() loop pattern is more common in PZ Lua code."
+    },
+    "examples": {
+      "add_blood_to_player": "-- Add blood splatter to a player's head and chest\nlocal player = getPlayer()\nplayer:addBlood(BloodBodyPartType.Head, true, true, false)\nplayer:addBlood(BloodBodyPartType.Torso_Upper, true, true, false)",
+      "iterate_all_parts": "-- Iterate all blood body parts (standard PZ pattern)\nfor i = 1, BloodBodyPartType.MAX:index() do\n    local part = BloodBodyPartType.FromIndex(i - 1)\n    local bloodLevel = player:getVisual():getBlood(part)\n    if bloodLevel > 0 then\n        print(part:getDisplayName() .. ' has blood level: ' .. bloodLevel)\n    end\nend",
+      "convert_from_body_part": "-- Convert a BodyPartType (damage system) to BloodBodyPartType (visual system)\nlocal bodyPart = player:getBodyDamage():getBodyPart(BodyPartType.Head)\nlocal bloodPart = BloodBodyPartType.FromIndex(BodyPartType.ToIndex(bodyPart:getType()))\nplayer:addHole(bloodPart)  -- Add clothing hole at corresponding visual region"
+    }
+  },
+  "BodyPartType": {
+    "description": "BodyPartType is a Java enum (zombie.characters.BodyDamage.BodyPartType) that identifies the 17 distinct body part regions used by the health, damage, and body-damage systems. Every character (player, NPC, zombie) has a BodyDamage component containing one BodyPart instance for each BodyPartType, tracking injuries, infections, bandages, splints, and wound state.\n\nModders use BodyPartType extensively when working with the medical/health system: checking for injuries, applying treatments, calculating damage penalties, and rendering wound models on character meshes. The enum also provides static utility methods for querying gameplay-relevant properties like damage modifiers, bleeding time modifiers, pain modifiers, movement penalties, and skin surface area for each body region.\n\nBodyPartType is available on both client and server. On the client, it drives wound model rendering (bandage, bite, cut, scratch models that differ by gender). On the server, it is used for authoritative health calculations. The enum has 18 constants (Hand_L through Foot_R, plus the sentinel MAX) and shares an index mapping with BloodBodyPartType for visual-system integration.",
+    "notes": [
+      "Note: BodyPartType indices are zero-based. Hand_L is 0, Hand_R is 1, and so on through Foot_R at 16. MAX is the sentinel at index 17.",
+      "Note: The methods getDamageModifyer, getPainModifyer, and getBleedingTimeModifyer take an integer index, not a BodyPartType constant. Use ToIndex() to convert first.",
+      "Warning: Some body parts have higher damage multipliers than others. Head and Neck injuries are significantly more dangerous than hand or foot injuries.",
+      "Note: The misspelling 'Modifyer' (instead of 'Modifier') is intentional in the API -- it matches the Java source code."
+    ],
+    "tutorials": [
+      "Related: BloodBodyPartType for the visual blood/dirt system that maps onto the same body regions",
+      "Related: BodyDamage for the component that holds BodyPart instances keyed by BodyPartType",
+      "Related: BodyPart for individual body part state (health, wounds, bandages, infections)",
+      "See: ISHealthPanel for the UI that displays body part health and allows treatment"
+    ],
+    "properties": {
+      "Hand_L": "Left hand. Index 0. Upper-body region; injuries here apply action speed penalties when using tools and weapons.",
+      "Hand_R": "Right hand. Index 1. Upper-body region; injuries here apply action speed penalties, especially for primary-hand tasks.",
+      "ForeArm_L": "Left forearm. Index 2. Injuries reduce combat effectiveness and action speed.",
+      "ForeArm_R": "Right forearm. Index 3. Injuries reduce combat effectiveness and action speed.",
+      "UpperArm_L": "Left upper arm. Index 4. Injuries affect carrying capacity and combat swing speed.",
+      "UpperArm_R": "Right upper arm. Index 5. Injuries affect carrying capacity and combat swing speed.",
+      "Torso_Upper": "Upper torso (chest). Index 6. Critical region -- high damage modifier. Wounds here are especially dangerous.",
+      "Torso_Lower": "Lower torso (abdomen). Index 7. High damage modifier. Wounds here bleed significantly.",
+      "Head": "Head. Index 8. Highest damage modifier in the game. Bites to the head are almost always fatal.",
+      "Neck": "Neck. Index 9. Very high damage modifier. Neck wounds cause rapid bleeding.",
+      "Groin": "Groin. Index 10. Boundary between upper and lower body for stopOnWalk checks in timed actions.",
+      "UpperLeg_L": "Left upper leg (thigh). Index 11. Lower-body region; injuries apply movement speed penalties.",
+      "UpperLeg_R": "Right upper leg (thigh). Index 12. Injuries apply movement speed penalties.",
+      "LowerLeg_L": "Left lower leg (shin). Index 13. Injuries significantly reduce movement speed.",
+      "LowerLeg_R": "Right lower leg (shin). Index 14. Injuries significantly reduce movement speed.",
+      "Foot_L": "Left foot. Index 15. Injuries severely impact movement; running on injured feet worsens damage.",
+      "Foot_R": "Right foot. Index 16. Injuries severely impact movement; running on injured feet worsens damage.",
+      "MAX": "Sentinel value marking the end of the enum. Not a valid body part -- used as an upper bound for iteration loops."
+    },
+    "methods": {
+      "index": "Returns the zero-based integer index of this enum constant. Used for iteration loops and for converting between BodyPartType and BloodBodyPartType.",
+      "getBandageModel": "Returns the name of the 3D model used to render a bandage on this body part. The model name is used by the character rendering system to attach bandage meshes to the correct skeleton bone.",
+      "getBiteWoundModel": "Returns the name of the 3D wound model for a bite injury on this body part, taking a boolean 'female' parameter to select the gender-appropriate model variant.",
+      "getCutWoundModel": "Returns the name of the 3D wound model for a cut/laceration on this body part. Takes a boolean 'female' parameter for gender-specific model selection.",
+      "getScratchWoundModel": "Returns the name of the 3D wound model for a scratch injury on this body part. Takes a boolean 'female' parameter for gender-specific model selection.",
+      "getDisplayName": "Static method. Returns the localized display name for the given BodyPartType (e.g., 'Left Hand', 'Head'). Takes a BodyPartType parameter. Used in health UI panels and medical tooltips.",
+      "getDamageModifyer": "Static method. Returns the damage multiplier for the body part at the given integer index. Higher values mean injuries to that region deal proportionally more health damage. Head and Neck have the highest values.",
+      "getPainModifyer": "Static method. Returns the pain multiplier for the body part at the given integer index. Controls how much pain is generated by injuries to this region.",
+      "getBleedingTimeModifyer": "Static method. Returns the bleeding duration multiplier for the body part at the given integer index. Affects how long untreated wounds continue to bleed.",
+      "FromIndex": "Static method. Returns the BodyPartType constant at the given zero-based index. Essential for loop iteration and for converting from BloodBodyPartType indices.",
+      "FromString": "Static method. Returns the BodyPartType constant matching the given string name (e.g., 'Head', 'Foot_L'). Case-sensitive.",
+      "ToIndex": "Static method. Converts a BodyPartType constant to its zero-based integer index. Commonly used in the pattern BodyPartType.ToIndex(BodyPartType.Hand_L) for range-based loops.",
+      "ToString": "Static method. Converts a BodyPartType constant to its string name (e.g., BodyPartType.Head becomes 'Head').",
+      "GetDistToCore": "Static method. Returns the anatomical distance from this body part to the body core (torso). Used internally for blood circulation and tourniquet calculations.",
+      "GetMaxActionPenalty": "Static method. Returns the maximum action-speed penalty that can be applied when this body part is fully injured. Arm and hand injuries cause the highest action penalties.",
+      "GetMaxMovementPenalty": "Static method. Returns the maximum movement-speed penalty for full injury to this body part. Leg and foot injuries cause the highest movement penalties.",
+      "GetSkinSurface": "Static method. Returns the skin surface area value for this body part. Affects calculations for burn damage, exposure, and topical treatments.",
+      "GetUmbrellaMod": "Static method. Returns the umbrella protection modifier for this body part. Determines how much rain protection an umbrella provides to each body region.",
+      "getRandom": "Static method. Returns a randomly selected BodyPartType (excluding MAX). Used by the game for random injury placement on zombies and NPCs.",
+      "valueOf": "Standard Java enum method. Returns the BodyPartType with the exact given name string. Throws an error for invalid names.",
+      "values": "Static method. Returns an array of all BodyPartType constants in declaration order, including MAX."
+    },
+    "examples": {
+      "check_injury": "-- Check if the player's left hand is injured\nlocal player = getPlayer()\nlocal bodyDamage = player:getBodyDamage()\nlocal handPart = bodyDamage:getBodyPart(BodyPartType.Hand_L)\nif handPart:HasInjury() then\n    print('Left hand is injured! Health: ' .. handPart:getHealth())\nend",
+      "iterate_upper_body": "-- Iterate all upper-body parts (hands through arms) for action penalty\nfor i = BodyPartType.ToIndex(BodyPartType.Hand_L), BodyPartType.ToIndex(BodyPartType.UpperArm_R) do\n    local part = player:getBodyDamage():getBodyPart(BodyPartType.FromIndex(i))\n    if part:HasInjury() then\n        print(BodyPartType.getDisplayName(BodyPartType.FromIndex(i)) .. ' is injured')\n    end\nend",
+      "stopOnWalk_check": "-- The standard pattern: actions on lower body parts stop when walking\nlocal bodyPartIndex = bodyPart:getIndex()\nlocal groinIndex = BodyPartType.ToIndex(BodyPartType.Groin)\no.stopOnWalk = bodyPartIndex > groinIndex  -- legs and feet stop action on walk",
+      "random_zombie_damage": "-- Add a hole to a random body part on a zombie\nlocal randomPart = BodyPartType.getRandom()\nlocal bloodPart = BloodBodyPartType.FromIndex(BodyPartType.ToIndex(randomPart))\nzombie:addHole(bloodPart)"
+    }
+  },
+  "Resource": {
+    "description": "Resource is a Java class (zombie.entity.components.resources.Resource) that represents a single resource slot within the B42 entity-component system. Resources are the core abstraction for managing fluids (water, fuel, chemicals), energy (electrical charge, heat), and item storage on game entities like crafting stations, generators, rain barrels, and vehicles. Each Resource belongs to a Resources component attached to a GameEntity.\n\nA Resource has three capacity dimensions: fluid capacity (measured in liters), energy capacity, and item capacity (discrete slot count or uses-based). Modders interact with Resources when building crafting recipes, managing fluid transfer between containers, checking fuel levels in generators, or implementing custom machinery. The B42 system introduced Resources as a replacement for the older hardcoded fluid/fuel systems, providing a unified interface for all entity input/output.\n\nResources support filtering (only accepting specific item types), locking (preventing player interaction), dirty-state tracking for network synchronization, and channel-based I/O routing. They can be serialized to disk via save/load and synchronized across the network via saveSync/loadSync.",
+    "notes": [
+      "Note: Resource is part of the B42 entity system (Build 42+). It is not available in Build 41 or earlier.",
+      "Warning: Always call sync() after modifying a Resource on the server in multiplayer to ensure clients see the updated state.",
+      "Note: The offerItem method returns the item if it was successfully added, or nil if the resource rejected it (full, wrong filter, locked).",
+      "Note: Resources can be temporary (isTemporary) which means they are not persisted to the save file. Used for transient crafting intermediaries."
+    ],
+    "tutorials": [
+      "Related: Resources (component) for the parent component that holds multiple Resource instances on a GameEntity",
+      "Related: ResourceType for the enum distinguishing fluid, energy, and item resource types",
+      "Related: ResourceChannel for I/O routing between connected entities",
+      "Related: ISFluidContainer for the Lua wrapper that provides a unified interface over both Resource-based and legacy FluidContainer-based fluid storage",
+      "See: GameEntity for the entity that owns Resources components"
+    ],
+    "properties": {},
+    "methods": {
+      "getId": "Returns the string identifier of this resource (e.g., 'water', 'fuel', 'input'). Used to distinguish between multiple resources on the same entity.",
+      "getType": "Returns the ResourceType enum value indicating whether this resource handles fluids, energy, or items.",
+      "getChannel": "Returns the ResourceChannel that controls I/O routing for this resource. Channels determine how resources connect to pipes, wires, or conveyor systems.",
+      "getGameEntity": "Returns the GameEntity that owns this resource. Use this to access the parent object (e.g., the IsoObject or vehicle) that the resource belongs to.",
+      "getResourcesComponent": "Returns the parent Resources component that contains this resource. Useful for accessing sibling resources on the same entity.",
+      "getIO": "Returns the ResourceIO object that manages input/output connections for this resource.",
+      "getFluidAmount": "Returns the current fluid amount in liters. Only meaningful for fluid-type resources. Returns 0 for non-fluid resources.",
+      "getFluidCapacity": "Returns the maximum fluid capacity in liters. For example, a rain barrel might return 400.0.",
+      "getFreeFluidCapacity": "Returns the remaining fluid capacity (capacity minus current amount). Useful for checking how much more fluid can be added.",
+      "getEnergyAmount": "Returns the current energy level stored in this resource. Used for batteries, generators, and electrical systems.",
+      "getEnergyCapacity": "Returns the maximum energy this resource can store.",
+      "getFreeEnergyCapacity": "Returns the remaining energy capacity available.",
+      "getItemAmount": "Returns the number of items currently stored in this resource slot.",
+      "getItemCapacity": "Returns the maximum number of discrete items this resource can hold.",
+      "getFreeItemCapacity": "Returns the number of additional items that can be added.",
+      "getItemUsesAmount": "Returns the total accumulated 'uses' of all items in this resource. Some resources track partial consumption (e.g., a log partially burned).",
+      "getItemUsesCapacity": "Returns the maximum item-uses this resource supports.",
+      "getFreeItemUsesCapacity": "Returns remaining item-uses capacity.",
+      "getItemUses": "Returns the number of uses that a specific InputScript would consume from items in this resource. Used by the crafting system to check recipe requirements.",
+      "getProgress": "Returns the current progress value (0.0 to 1.0) for ongoing operations like smelting or distilling.",
+      "setProgress": "Sets the progress value for ongoing operations. Takes a float from 0.0 to 1.0.",
+      "getFilterName": "Returns the name of the item filter applied to this resource, or nil if no filter is set. Filters restrict which items can be inserted.",
+      "acceptsItem": "Checks whether this resource will accept the given InventoryItem. The two-parameter overload with ignoreFilters=true bypasses filter checks. Returns true if the item can be added.",
+      "canStackItem": "Checks whether the given item can be stacked with existing items in this resource. Works with both InventoryItem and Item (script) objects.",
+      "containsItem": "Returns true if the given InventoryItem is currently stored in this resource.",
+      "offerItem": "Attempts to insert an InventoryItem into this resource. Returns the item if successful, nil if rejected. The multi-parameter overload supports ignoreFilters, force insertion, and entity sync control.",
+      "peekItem": "Returns the item at the top of the resource stack without removing it. The overload with an offset parameter peeks at a specific position in the stack.",
+      "pollItem": "Removes and returns the top item from the resource stack. The two-parameter overload supports force removal and entity sync control. Returns nil if empty.",
+      "canDrainFromItem": "Checks if fluid can be drained from the given InventoryItem into this resource. Used for pouring operations.",
+      "canDrainToItem": "Checks if fluid from this resource can be drained into the given InventoryItem.",
+      "drainFromItem": "Performs a fluid drain from the given InventoryItem into this resource. Returns true on success.",
+      "drainToItem": "Performs a fluid drain from this resource into the given InventoryItem. Returns true on success.",
+      "canMoveItemsToOutput": "Returns true if items in this resource can be moved to an output resource. Used by crafting stations to check if products can be ejected.",
+      "tryTransferTo": "Attempts to transfer fluid or energy from this resource to the target resource. The two-parameter overload limits the transfer to a specific amount.",
+      "clear": "Removes all contents (items, fluid, energy) from this resource. Use with caution -- does not return removed items.",
+      "isEmpty": "Returns true if this resource contains no items, fluid, or energy.",
+      "isFull": "Returns true if this resource has reached its maximum capacity in all dimensions.",
+      "isLocked": "Returns true if this resource is locked, preventing player interaction. Locked resources can still be modified programmatically.",
+      "setLocked": "Sets the locked state of this resource. Pass true to prevent player interaction, false to allow it.",
+      "isDirty": "Returns true if this resource has been modified since the last network sync. Used by the synchronization system.",
+      "setDirty": "Marks this resource as dirty, flagging it for network synchronization on the next tick.",
+      "isAutoDecay": "Returns true if this resource automatically decays over time (e.g., food spoilage in storage).",
+      "isTemporary": "Returns true if this resource is transient and will not be saved to disk.",
+      "hasFlag": "Checks whether this resource has a specific ResourceFlag set. Flags control various behaviors like auto-output, decay, and filter strictness.",
+      "sync": "Forces an immediate network synchronization of this resource's state to all connected clients. Call this after making server-side modifications in multiplayer.",
+      "save": "Serializes this resource's state to a ByteBuffer for world saving. Called automatically by the save system.",
+      "load": "Deserializes this resource's state from a ByteBuffer during world loading. The worldVersion parameter handles format migration.",
+      "saveSync": "Serializes the network-relevant subset of this resource's state for client synchronization.",
+      "loadSync": "Deserializes network sync data received from the server.",
+      "DoTooltip": "Renders this resource's information into an ObjectTooltip. Used by the UI system when the player hovers over an entity containing this resource.",
+      "getDebugFlagsString": "Returns a human-readable string of all active ResourceFlags for debugging purposes."
+    },
+    "examples": {
+      "check_water_level": "-- Check how much water is in a rain barrel entity\nlocal entity = barrel:getGameEntity()\nlocal resources = entity:getResources()\nlocal waterResource = resources:getResource('water')\nif waterResource then\n    local amount = waterResource:getFluidAmount()\n    local capacity = waterResource:getFluidCapacity()\n    print('Water: ' .. amount .. '/' .. capacity .. ' liters')\nend",
+      "transfer_fluid": "-- Transfer fluid between two resource containers\nlocal sourceResource = sourceEntity:getFluidResource()\nlocal targetResource = targetEntity:getFluidResource()\nif sourceResource and targetResource then\n    local transferAmount = math.min(sourceResource:getFluidAmount(), targetResource:getFreeFluidCapacity())\n    sourceResource:tryTransferTo(targetResource, transferAmount)\n    sourceResource:sync()  -- sync in MP\nend",
+      "offer_item_to_resource": "-- Add an item to a crafting station's input resource\nlocal inputResource = craftStation:getResources():getResource('input')\nif inputResource and inputResource:acceptsItem(item) then\n    local result = inputResource:offerItem(item)\n    if result then\n        print('Item added to crafting station')\n        inputResource:sync()\n    end\nend"
+    }
+  },
+  "ISBaseObject": {
+    "description": "ISBaseObject is the root base class for Project Zomboid's entire Lua class hierarchy. Defined in shared/ISBaseObject.lua, it provides a lightweight prototype-based inheritance system using Lua metatables. Every IS* class in the game (ISUIElement, ISBaseTimedAction, ISFluidContainer, ISTimedActionQueue, LuaList, CGlobalObject, etc.) ultimately derives from ISBaseObject via the :derive() method.\n\nThe class provides two core capabilities: prototype inheritance via derive()/new(), and a per-instance event system via addEventListener/removeEventListener/triggerEvent. The derive() method creates a new class table that uses the parent as its metatable __index, enabling method lookup chains. The new() method creates instances of a class. Together, they form PZ's equivalent of class/object instantiation without requiring any external OOP library.\n\nISBaseObject is loaded from shared/ISBaseObject.lua, meaning it is available on both client and server. There are approximately 48 classes that directly derive from it, and hundreds more that derive indirectly through ISUIElement or ISBaseTimedAction. When creating a new mod class, deriving from ISBaseObject (or one of its children) is the standard pattern.",
+    "notes": [
+      "Note: ISBaseObject uses Lua metatable-based inheritance. The :derive() method sets self as the __index of the new table, creating a prototype chain.",
+      "Warning: triggerEvent supports a maximum of 12 parameters. If more than 12 arguments are passed, a warning is printed and extra arguments are silently dropped.",
+      "Note: The event listener system stores callbacks in a table keyed by function reference. Adding the same function twice as a listener for the same event will overwrite the previous target, not create a duplicate.",
+      "Note: The Type field is set to 'ISBaseObject' on the base class and overridden to the derived class name by derive(). Use obj.Type to check an object's class name at runtime."
+    ],
+    "tutorials": [
+      "Related: ISUIElement for the base class of all UI widgets (derives from ISBaseObject)",
+      "Related: ISBaseTimedAction for the base class of all timed actions (derives from ISBaseObject)",
+      "Related: LuaList for a list data structure built on ISBaseObject",
+      "See: ISFluidContainer for an example of a non-UI, non-action class deriving from ISBaseObject"
+    ],
+    "properties": {
+      "Type": "String identifying the class name. Set to 'ISBaseObject' on the base class, and overridden to the name passed to derive() on subclasses. Useful for runtime type checking (e.g., obj.Type == 'ISPanel').",
+      "__eventListeners": "Internal table storing registered event listeners. Structure is table<string, table<function, target|false>>. Created lazily on first addEventListener call. Do not modify directly -- use the event methods instead."
+    },
+    "methods": {
+      "derive": "Creates a new class that inherits from this one. Takes a string 'type' parameter that becomes the new class's Type field. Returns a new table with self set as the metatable __index, enabling prototype-chain method lookup. This is PZ's equivalent of 'class MyClass extends ParentClass'.",
+      "new": "Creates a new instance of this class. Returns a new table with self set as the metatable __index. Override this in derived classes to accept constructor parameters and initialize instance fields. Always call the parent new() first, then set instance-specific fields.",
+      "initialise": "Called after an object is created to perform initialization. Empty in ISBaseObject -- meant to be overridden by subclasses. ISUIElement:initialise() assigns a unique ID; timed actions use it for setup. Not called automatically by new() -- callers must invoke it explicitly.",
+      "addEventListener": "Registers a callback function for a named event on this object instance. Takes _event (string name), _callback (function), and optional _target (object to pass as first arg to callback). If _target is provided, the callback is called as callback(target, ...), enabling method-style invocation.",
+      "removeEventListener": "Unregisters a previously added callback for a named event. Takes _event (string name) and _callback (function reference). Safe to call even if the listener was never added -- silently returns if not found.",
+      "triggerEvent": "Fires all registered callbacks for the named event, passing up to 12 additional arguments. If a listener was registered with a target, the target is prepended as the first argument. Callbacks are invoked synchronously in pairs() iteration order (non-deterministic).",
+      "clearEventListeners": "Removes all event listeners from this object by setting __eventListeners to nil. Call this during cleanup/destruction to prevent memory leaks from retained callback references."
+    },
+    "examples": {
+      "create_custom_class": "-- Define a custom class deriving from ISBaseObject\nMyModClass = ISBaseObject:derive('MyModClass')\n\nfunction MyModClass:new(name, value)\n    local o = ISBaseObject:new()\n    setmetatable(o, self)\n    self.__index = self\n    o.name = name\n    o.value = value\n    return o\nend\n\nfunction MyModClass:initialise()\n    -- Perform post-creation initialization\n    self.ready = true\nend\n\nfunction MyModClass:getValue()\n    return self.value\nend\n\n-- Usage:\nlocal obj = MyModClass:new('test', 42)\nobj:initialise()\nprint(obj.Type)       -- 'MyModClass'\nprint(obj:getValue()) -- 42",
+      "event_system_usage": "-- Use the built-in event system for observer pattern\nlocal tracker = MyModClass:new('tracker', 0)\n\n-- Register a listener with a target object\nlocal handler = { count = 0 }\nfunction handler:onValueChanged(oldVal, newVal)\n    self.count = self.count + 1\n    print('Value changed from ' .. oldVal .. ' to ' .. newVal)\nend\n\ntracker:addEventListener('onValueChanged', handler.onValueChanged, handler)\n\n-- Trigger the event later\ntracker:triggerEvent('onValueChanged', 0, 42)\n-- Output: 'Value changed from 0 to 42'\n\n-- Clean up when done\ntracker:removeEventListener('onValueChanged', handler.onValueChanged)",
+      "multi_level_inheritance": "-- Demonstrate PZ's inheritance chain pattern\nBaseWeapon = ISBaseObject:derive('BaseWeapon')\nfunction BaseWeapon:getDamage() return self.baseDamage end\n\nSword = BaseWeapon:derive('Sword')\nfunction Sword:new(baseDamage)\n    local o = BaseWeapon:new()\n    setmetatable(o, self)\n    self.__index = self\n    o.baseDamage = baseDamage\n    return o\nend\n\nlocal sword = Sword:new(25)\nprint(sword.Type)         -- 'Sword'\nprint(sword:getDamage())  -- 25 (inherited from BaseWeapon)"
+    }
+  },
+  "ByteBufferWriter": {
+    "description": "ByteBufferWriter is a Java class (zombie.core.network.ByteBufferWriter) that wraps a ByteBuffer and provides methods for writing typed data into network packets. It is the primary tool for serializing data that needs to be sent over the network in Project Zomboid's multiplayer system, including client-to-server commands, server-to-client updates, and entity synchronization messages.\n\nModders encounter ByteBufferWriter when implementing custom network protocols using the low-level packet API (GameClient.connection, sendPacket patterns). For most modding use cases, the higher-level sendClientCommand/sendServerCommand API (which accepts Lua tables and handles serialization automatically) is preferred. ByteBufferWriter is relevant when performance-critical binary protocols are needed or when interfacing with the game's internal packet types.\n\nByteBufferWriter exposes its underlying ByteBuffer through the 'bb' field. All write operations (putByte, putShort, putInt, putFloat, putDouble, putLong, putString, putBoolean, etc.) are called on the ByteBuffer directly. The writer handles byte-order and buffer management automatically. Data written with ByteBufferWriter must be read back in the same order using ByteBuffer's corresponding get methods.",
+    "notes": [
+      "Note: ByteBufferWriter's methods are inherited from the underlying ByteBuffer accessed via the .bb field. The writer itself is mainly a managed wrapper.",
+      "Warning: Data must be read in exactly the same order and types as it was written. A putInt followed by putString must be matched by getInt then getString on the reading end.",
+      "Warning: For most modding scenarios, use sendClientCommand/sendServerCommand with Lua tables instead of raw ByteBufferWriter. The table-based API handles serialization automatically and is much less error-prone.",
+      "Note: ByteBufferWriter is used internally by Resource:save(), Resource:saveSync(), and many other serialization methods. Modders rarely need to call it directly unless implementing custom binary network protocols."
+    ],
+    "tutorials": [
+      "Related: ByteBuffer for the underlying buffer that provides putByte, putInt, putString and other write methods",
+      "Related: GameClient for obtaining a ByteBufferWriter via connection methods",
+      "Related: sendClientCommand, sendServerCommand for the higher-level Lua table-based networking API",
+      "See: LuaNet for a Lua-friendly networking abstraction that wraps sendClientCommand/sendServerCommand"
+    ],
+    "properties": {
+      "bb": "The underlying ByteBuffer instance. All typed write operations (putByte, putShort, putInt, putFloat, putDouble, putLong, putString, putBoolean, putUTF) are called on this field. Also provides position(), limit(), capacity(), and flip() for buffer management."
+    },
+    "methods": {
+      "putByte": "Writes a single byte (0-255) to the buffer at the current position. Called on the .bb field. Used for packet type identifiers, boolean flags, and small integer values.",
+      "putShort": "Writes a 16-bit signed short integer to the buffer. Called on .bb. Used for item counts, tile coordinates within a chunk, and other medium-range integers.",
+      "putInt": "Writes a 32-bit signed integer to the buffer. Called on .bb. Common for object IDs, world coordinates, timestamps, and enum ordinals.",
+      "putLong": "Writes a 64-bit signed long integer to the buffer. Called on .bb. Used for unique entity IDs and large timestamps.",
+      "putFloat": "Writes a 32-bit floating-point value to the buffer. Called on .bb. Used for health values, resource amounts, positions, and other decimal data.",
+      "putDouble": "Writes a 64-bit double-precision float to the buffer. Called on .bb. Used for high-precision coordinates and calculations.",
+      "putBoolean": "Writes a boolean value (true/false) as a single byte to the buffer. Called on .bb.",
+      "putString": "Writes a length-prefixed string to the buffer. Called on .bb. Handles null strings by writing a special marker. Used for item types, player names, and command identifiers.",
+      "putUTF": "Writes a UTF-8 encoded string using Java's modified UTF-8 format. Called on .bb. Preferred over putString for internationalized text content."
+    },
+    "examples": {
+      "basic_packet_concept": "-- Conceptual example: writing data to a network buffer\n-- Note: Most mods should use sendClientCommand instead\n-- This shows the low-level pattern used internally by PZ\n--\n-- Writing side:\n-- writer.bb:putInt(packetType)\n-- writer.bb:putString(playerName)\n-- writer.bb:putFloat(healthValue)\n-- writer.bb:putBoolean(isInfected)\n--\n-- Reading side (must match order exactly):\n-- local packetType = reader.bb:getInt()\n-- local name = reader.bb:getString()\n-- local health = reader.bb:getFloat()\n-- local infected = reader.bb:getBoolean()",
+      "preferred_networking": "-- The recommended way to send custom data in mods:\n-- Use sendClientCommand/sendServerCommand instead of ByteBufferWriter\n\n-- Client to server:\nsendClientCommand(getPlayer(), 'MyMod', 'doAction', {\n    targetX = 100,\n    targetY = 200,\n    itemType = 'Base.Axe',\n    amount = 1.5\n})\n\n-- Server to client (in a server command handler):\nsendServerCommand('MyMod', 'actionResult', {\n    success = true,\n    message = 'Action completed'\n})"
+    }
+  }
+}
